@@ -36,14 +36,14 @@ export default function BreederContactSidebar({
   city, state, street, zip, showAddress,
   phone, showPhone, website,
   socialInstagram, socialFacebook, socialTiktok, socialYoutube,
-  verband, verbaende = [], verificationLevel, diditStatus,
+  verband, verbaende = [], verificationLevel, diditStatus, themeAccentColor,
   breederId, isLoggedIn = false, isOwnProfile = false,
 }: BreederContactSidebarProps) {
   const shownName = displayName || kennelName
   const shownVerbaende = verbaende.length > 0 ? verbaende : (verband ? verband.split('|') : [])
 
   return (
-    <div className="sticky top-24 bg-white/95 backdrop-blur-sm rounded-2xl border border-cream-deep shadow-sm p-6 space-y-5">
+    <div className="sticky top-24 space-y-5 border-t border-cream-deep pt-5" style={{ borderTopColor: themeAccentColor || undefined }}>
 
       {/* Name + optionaler Vor-/Nachname */}
       <div className="space-y-1">

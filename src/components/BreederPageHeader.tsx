@@ -35,10 +35,8 @@ export default function BreederPageHeader({
   active: TabId
 }) {
   const displayName = breeder.displayName || breeder.kennelName
-  const headerImage = breeder.media.find((m) => m.purpose === 'header')?.url
   const backgroundImage = breeder.media.find((m) => m.purpose === 'background')?.url
   const logoImage = breeder.media.find((m) => m.purpose === 'logo')?.url
-  const heroImage = headerImage || backgroundImage
   const themeColor = breeder.themeColor || '#173f2c'
   const accentColor = breeder.themeAccentColor || '#e0a72e'
   const navColor = breeder.themeNavColor || themeColor
@@ -90,11 +88,9 @@ export default function BreederPageHeader({
         <div className="fixed inset-0 -z-10" style={{ backgroundColor: breeder.themeBgColor || '#FAF8F4' }} />
       )}
 
-      {/* 2D: große Panorama-Bühne mit individueller Farbe, Bild und Logo. */}
+      {/* 2D: Der vorhandene Seitenhintergrund zieht sich durchgehend bis in den Header. */}
       <section className="relative isolate flex h-[500px] items-center overflow-hidden sm:h-[540px] md:h-[570px]">
-        {heroImage ? (
-          <img src={heroImage} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        ) : (
+        {!backgroundImage && (
           <div className="absolute inset-0 -z-20" style={{ background: `linear-gradient(135deg, ${themeColor}, #17231d)` }} />
         )}
         <div
@@ -104,7 +100,7 @@ export default function BreederPageHeader({
           }}
         />
 
-        <div className={`relative mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 pb-16 pt-12 sm:px-8 ${alignClass}`}>
+        <div className={`relative mx-auto flex w-full max-w-[1180px] flex-col gap-4 px-5 pb-16 pt-12 sm:px-8 ${alignClass}`}>
           {uniqueBreeds.length > 0 && (
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90 sm:text-xs">
               {uniqueBreeds.join(' · ')}

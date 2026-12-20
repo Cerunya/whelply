@@ -42,7 +42,7 @@ export default function BreederTabNav({
         className={`${fixed ? 'shadow-lg' : 'rounded-t-2xl shadow-md'} overflow-hidden`}
         style={{ backgroundColor: bg }}
       >
-        <div className={`flex gap-0 overflow-x-auto ${fixed ? 'mx-auto max-w-5xl px-4' : 'px-2 sm:px-3'}`}>
+        <div className={`flex gap-0 overflow-x-auto ${fixed ? 'mx-auto max-w-[1180px] px-4' : 'px-2 sm:px-3'}`}>
           {navItems.map((item) => {
             const isActive = active === item.id
             return (
@@ -70,7 +70,7 @@ export default function BreederTabNav({
   return (
     <>
       <div ref={sentinelRef} className="h-0 w-full" />
-      <div className="relative z-30 mx-auto -mt-12 max-w-5xl px-4">
+      <div className="relative z-30 mx-auto -mt-12 max-w-[1180px] px-4">
         {renderNav()}
       </div>
       {isSticky && (

@@ -448,21 +448,6 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
           )}
         </div>
 
-        {/* Panorama-Headerbild */}
-        <div className="bg-white rounded-2xl border border-cream-deep p-6">
-          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Headerbild</h2>
-          <p className="text-sm text-stone-400 mb-4">
-            Erscheint als große Panorama-Bühne hinter Zuchtname und Logo. Wird sofort gespeichert.
-          </p>
-          <BreederImageUploader
-            purpose="header"
-            initialUrl={breeder.headerImageUrl}
-            label="Panorama-Headerbild"
-            hint="Querformat empfohlen: ca. 1920×800 px, JPG, PNG oder WebP"
-            aspect="aspect-[12/5]"
-          />
-        </div>
-
         {/* Hintergrundbild */}
         <div className="bg-white rounded-2xl border border-cream-deep p-6">
           <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Hintergrundbild</h2>

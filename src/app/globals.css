@@ -19,3 +19,44 @@ body {
   background: #C8861A;
   color: white;
 }
+
+/* 2D-Züchterseiten: Inhalte stehen in einem gemeinsamen Rahmen statt in Einzelkarten. */
+.breeder-content-main .rounded-2xl.bg-white,
+.breeder-content-main .rounded-3xl.bg-white,
+.breeder-content-main .rounded-\[26px\].bg-white {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Redaktionelle Abfolgen erhalten feine Trennlinien statt schwerer Kästen. */
+.breeder-content-main > .rounded-2xl.bg-white.mb-6,
+.breeder-content-main > .rounded-3xl.bg-white.mb-6 {
+  border-bottom: 1px solid #EDE4CE;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+}
+
+.breeder-content-main article.rounded-2xl.bg-white,
+.breeder-content-main a.rounded-2xl.bg-white {
+  border-bottom: 1px solid #EDE4CE;
+  padding-bottom: 1.5rem;
+}
+
+.breeder-content-main .space-y-4 > a.rounded-2xl.bg-white:last-child,
+.breeder-content-main .space-y-8 > article.rounded-2xl.bg-white:last-child {
+  border-bottom-color: transparent;
+}
+
+.breeder-content-main a.rounded-2xl.bg-white:hover {
+  border-bottom-color: #C8861A;
+  box-shadow: none;
+}
+
+@media (max-width: 639px) {
+  .breeder-content-main > .rounded-2xl.bg-white.mb-6 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
