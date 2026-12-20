@@ -142,7 +142,7 @@ export default function ProfilForm({ breeder, verification }: { breeder: Breeder
       <DashboardHeader title="Profil" />
 
       {verification && (
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-4 mb-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-8 mb-4">
           <VerifizierungSection
             verificationLevel={verification.level}
             verifiedAt={verification.verifiedAt}
