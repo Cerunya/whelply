@@ -326,8 +326,8 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
         </div>
 
         {/* Hintergrundbild-Optionen */}
-        <div>
-          <label className={labelClass}>Hintergrundbild-Verhalten</label>
+        <div className="bg-white rounded-2xl border border-cream-deep p-6">
+          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Hintergrundbild-Verhalten</h2>
           <p className="text-xs text-stone-400 mb-3">Bestimmt wie das Hintergrundbild und die Seitenfarbe dargestellt werden.</p>
           <div className="grid grid-cols-3 gap-3 mb-4">
             <div>
