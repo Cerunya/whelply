@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Datei oder Ziel-ID fehlt' }, { status: 400 })
   }
 
-  if (purpose && !['header', 'background', 'gallery', 'bio', 'card', 'product', 'article_cover'].includes(purpose)) {
+  if (purpose && !['header', 'background', 'gallery', 'bio', 'card', 'logo', 'product', 'article_cover'].includes(purpose)) {
     return NextResponse.json({ error: 'Ungültiger purpose-Wert' }, { status: 400 })
   }
 
@@ -264,7 +264,7 @@ export async function DELETE(req: NextRequest) {
   }
 
   const purpose = req.nextUrl.searchParams.get('purpose')
-  if (!purpose || !['header', 'background'].includes(purpose)) {
+  if (!purpose || !['header', 'background', 'card', 'logo'].includes(purpose)) {
     return NextResponse.json({ error: 'Ungültiger purpose-Wert' }, { status: 400 })
   }
 

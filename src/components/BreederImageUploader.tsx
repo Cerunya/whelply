@@ -11,7 +11,7 @@ export default function BreederImageUploader({
   aspect = 'aspect-video',
   showLabel = true,
 }: {
-  purpose: 'header' | 'background' | 'card'
+  purpose: 'header' | 'background' | 'card' | 'logo'
   initialUrl?: string | null
   label: string
   hint?: string
@@ -94,7 +94,7 @@ export default function BreederImageUploader({
         />
         {url ? (
           <div className={`${aspect} relative`}>
-            <img src={url} alt={label} className="w-full h-full object-cover" />
+            <img src={url} alt={label} className={`h-full w-full ${purpose === 'logo' ? 'object-contain p-4' : 'object-cover'}`} />
             <div className="absolute inset-0 bg-black/0 hover:bg-black/30 transition-colors flex items-center justify-center gap-3">
               <span className="text-white text-sm font-medium opacity-0 hover:opacity-100 transition-opacity">
                 Bild ändern

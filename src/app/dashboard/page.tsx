@@ -129,7 +129,7 @@ export default async function DashboardPage() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-honey text-forest-dark"><DashboardIcon name="litter" /></span>
           <span><span className="block font-serif text-2xl font-bold">Whelply</span><span className="block text-[10px] text-white/60">Züchterdashboard</span></span>
         </Link>
-        <DashboardSidebarNav unreadCount={unreadCount} overviewPage />
+        <DashboardSidebarNav unreadCount={unreadCount} overviewPage publicPath={`/zuechter/${breeder.subdomain ?? slugify(breeder.kennelName)}`} />
         <div className="mt-auto space-y-1 border-t border-white/10 pt-5">
           <Link href="/dashboard/profil" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="settings" className="h-[18px] w-[18px]" />Einstellungen</Link>
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="website" className="h-[18px] w-[18px]" />Zur Website</Link>

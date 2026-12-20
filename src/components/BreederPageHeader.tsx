@@ -36,6 +36,7 @@ export default function BreederPageHeader({
   const displayName = breeder.displayName || breeder.kennelName
   const headerImage = breeder.media.find((m) => m.purpose === 'header')?.url
   const backgroundImage = breeder.media.find((m) => m.purpose === 'background')?.url
+  const logoImage = breeder.media.find((m) => m.purpose === 'logo')?.url
   const themeColor = breeder.themeColor || null
   const accentColor = breeder.themeAccentColor || null
   const navColor = breeder.themeNavColor || themeColor
@@ -94,16 +95,22 @@ export default function BreederPageHeader({
       {/* Hero — kein separates Headerbild, der Inhalt liegt auf dem Seitenhintergrund */}
       <section className="relative px-4 py-20 md:py-28">
         <div className={`max-w-5xl mx-auto relative flex flex-col gap-2 ${alignClass}`}>
-          {/* Züchternamen — groß, mit wählbarer Schrift, Textschatten für Lesbarkeit */}
-          <h1
-            className="text-5xl md:text-6xl font-bold leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
-            style={{
-              color: themeColor ? '#ffffff' : '#1c1c1c',
-              fontFamily: font ? `'${font}', serif` : 'Georgia, serif',
-            }}
-          >
-            {displayName}
-          </h1>
+          {/* Entweder Bildlogo oder Textlogo */}
+          {logoImage ? (
+            <h1>
+              <img src={logoImage} alt={displayName} className="h-auto max-h-32 w-auto max-w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] md:max-h-40" />
+            </h1>
+          ) : (
+            <h1
+              className="text-5xl md:text-6xl font-bold leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+              style={{
+                color: themeColor ? '#ffffff' : '#1c1c1c',
+                fontFamily: font ? `'${font}', serif` : 'Georgia, serif',
+              }}
+            >
+              {displayName}
+            </h1>
+          )}
 
           {/* Rasse(n) */}
           {uniqueBreeds.length > 0 && (

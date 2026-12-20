@@ -18,6 +18,7 @@ type BreederTheme = {
   kennelName: string
   headerImageUrl: string | null
   backgroundImageUrl: string | null
+  logoImageUrl: string | null
   zuechterSlug: string
 }
 
@@ -81,6 +82,8 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
   const [themeAlign, setThemeAlign] = useState(breeder.themeAlign ?? 'left')
   const [themeBgFixed, setThemeBgFixed] = useState(breeder.themeBgFixed ?? true)
   const [themeBgOverlay, setThemeBgOverlay] = useState(breeder.themeBgOverlay ?? '#1e293b')
+  const [logoMode, setLogoMode] = useState<'text' | 'image'>(breeder.logoImageUrl ? 'image' : 'text')
+  const [logoImageUrl, setLogoImageUrl] = useState(breeder.logoImageUrl)
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -112,6 +115,19 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
       setSubdomainError(data.available ? '' : 'Diese Subdomain ist bereits vergeben.')
     }, 600)
   }, [subdomain, breeder.subdomain])
+
+  async function selectLogoMode(mode: 'text' | 'image') {
+    setError('')
+    if (mode === 'text') {
+      const res = await fetch('/api/upload?purpose=logo', { method: 'DELETE' }).catch(() => null)
+      if (!res?.ok) {
+        setError('Das Bildlogo konnte nicht entfernt werden. Bitte versuche es erneut.')
+        return
+      }
+      setLogoImageUrl(null)
+    }
+    setLogoMode(mode)
+  }
 
   async function handleSave() {
     setError('')
@@ -222,6 +238,44 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
           {subdomainStatus === 'taken' && <p className="text-xs text-red-500 mt-1.5">{subdomainError}</p>}
           {subdomainStatus === 'invalid' && <p className="text-xs text-red-500 mt-1.5">{subdomainError}</p>}
           {subdomainStatus === 'unchanged' && breeder.subdomain && <p className="text-xs text-stone-400 mt-1.5">Aktuell reserviert fuer dich.</p>}
+        </div>
+
+        {/* Logo */}
+        <div className="bg-white rounded-2xl border border-cream-deep p-6">
+          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Logo</h2>
+          <p className="text-sm text-stone-400 mb-4">Wähle, ob dein Zuchtname als Text oder ein eigenes Bildlogo angezeigt werden soll.</p>
+          <div className="mb-5 grid grid-cols-2 gap-3 sm:max-w-md">
+            {([
+              { value: 'text', label: 'Textlogo' },
+              { value: 'image', label: 'Bildlogo' },
+            ] as const).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => selectLogoMode(option.value)}
+                aria-pressed={logoMode === option.value}
+                className={`rounded-xl border-2 px-4 py-3 text-sm font-semibold transition-colors ${logoMode === option.value ? 'border-forest bg-cream text-forest' : 'border-stone-200 text-stone-500 hover:border-stone-300'}`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          {logoMode === 'text' ? (
+            <div className="rounded-xl bg-cream px-4 py-5">
+              <p className="font-serif text-2xl font-bold text-stone-800">{breeder.kennelName}</p>
+              <p className="mt-1 text-xs text-stone-400">Der Zuchtname verwendet die unten gewählte Schriftart.</p>
+            </div>
+          ) : (
+            <div className="max-w-md">
+              <BreederImageUploader
+                purpose="logo"
+                initialUrl={logoImageUrl}
+                label="Bildlogo"
+                hint="PNG oder WebP mit transparentem Hintergrund eignet sich besonders gut."
+                aspect="aspect-[3/1]"
+              />
+            </div>
+          )}
         </div>
 
         {/* Farben - alle zusammen */}

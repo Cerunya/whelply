@@ -8,6 +8,7 @@ import DashboardIcon from './DashboardIcon'
 type Props = {
   unreadCount: number
   overviewPage?: boolean
+  publicPath?: string
 }
 
 const breederPages = [
@@ -18,7 +19,7 @@ const breederPages = [
   { label: 'Galerie', href: '/dashboard/galerie', icon: 'gallery' as const },
 ]
 
-export default function DashboardSidebarNav({ unreadCount, overviewPage = false }: Props) {
+export default function DashboardSidebarNav({ unreadCount, overviewPage = false, publicPath }: Props) {
   const pathname = usePathname()
   const breederActive = breederPages.some((page) => pathname.startsWith(page.href))
   const [breederOpen, setBreederOpen] = useState(breederActive)
@@ -55,6 +56,11 @@ export default function DashboardSidebarNav({ unreadCount, overviewPage = false 
         </button>
         {breederOpen && (
           <div id="breeder-page-navigation" className="ml-[22px] mt-1 space-y-0.5 border-l border-white/15 pl-3">
+            {publicPath && (
+              <Link href={publicPath} target="_blank" rel="noopener noreferrer" className="mb-1 flex min-h-9 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-honey-light transition-colors hover:bg-white/10">
+                <DashboardIcon name="website" className="h-4 w-4" />Züchterseite ansehen
+              </Link>
+            )}
             {breederPages.map((page) => {
               const active = pathname.startsWith(page.href)
               return (

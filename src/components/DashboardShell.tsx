@@ -12,6 +12,7 @@ type Props = {
   plan: string
   unreadCount: number
   isAdmin: boolean
+  publicPath?: string
   children: React.ReactNode
 }
 
@@ -31,7 +32,7 @@ const pageTitles: Array<[string, string]> = [
   ['/profil', 'Profil & Verifizierung'], ['/boost', 'Topanzeige'], ['/upgrade', 'Tarif auswählen'],
 ]
 
-export default function DashboardShell({ kennelName, city, plan, unreadCount, isAdmin, children }: Props) {
+export default function DashboardShell({ kennelName, city, plan, unreadCount, isAdmin, publicPath, children }: Props) {
   const pathname = usePathname()
   if (pathname === '/dashboard' || pathname === '/dashboard/nutzer' || pathname === '/dashboard/merkliste') return children
   const title = pageTitles.find(([part]) => pathname.includes(part))?.[1] ?? 'Züchterdashboard'
@@ -40,7 +41,7 @@ export default function DashboardShell({ kennelName, city, plan, unreadCount, is
   return <div className="min-h-screen bg-[#F7F5EF] font-sans text-stone-800">
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-[#122619] px-4 py-6 text-white lg:flex">
       <Link href="/" className="mb-8 flex items-center gap-3 px-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-honey text-forest-dark"><DashboardIcon name="litter" /></span><span><span className="block font-serif text-2xl font-bold">Whelply</span><span className="block text-[10px] text-white/60">Züchterdashboard</span></span></Link>
-      <DashboardSidebarNav unreadCount={unreadCount} />
+      <DashboardSidebarNav unreadCount={unreadCount} publicPath={publicPath} />
       <div className="mt-auto space-y-1 border-t border-white/10 pt-5">
         <Link href="/dashboard/profil" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="settings" className="h-[18px] w-[18px]" />Einstellungen</Link>
         <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="website" className="h-[18px] w-[18px]" />Zur Website</Link>

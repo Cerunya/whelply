@@ -12,7 +12,7 @@ export default async function ThemePage() {
     where: { userId: session.user.id },
     include: {
       media: {
-        where: { purpose: { in: ['header', 'background'] } },
+        where: { purpose: { in: ['header', 'background', 'logo'] } },
         select: { url: true, purpose: true },
       },
     },
@@ -21,6 +21,7 @@ export default async function ThemePage() {
 
   const headerImage = breeder.media.find((m) => m.purpose === 'header')
   const backgroundImage = breeder.media.find((m) => m.purpose === 'background')
+  const logoImage = breeder.media.find((m) => m.purpose === 'logo')
 
   return (
     <ThemeEditor
@@ -37,6 +38,7 @@ export default async function ThemePage() {
         kennelName: breeder.kennelName,
         headerImageUrl: headerImage?.url ?? null,
         backgroundImageUrl: backgroundImage?.url ?? null,
+        logoImageUrl: logoImage?.url ?? null,
         zuechterSlug: slugify(breeder.kennelName),
       }}
     />

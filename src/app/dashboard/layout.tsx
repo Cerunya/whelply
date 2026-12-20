@@ -1,6 +1,7 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import DashboardShell from '@/components/DashboardShell'
+import { slugify } from '@/lib/slugify'
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
@@ -11,6 +12,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     select: {
       id: true,
       kennelName: true,
+      subdomain: true,
       city: true,
       subscription: { select: { plan: true } },
       user: { select: { role: true } },
@@ -34,5 +36,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
     plan={breeder.subscription?.plan ?? 'free'}
     unreadCount={unreadCount}
     isAdmin={breeder.user.role === 'admin'}
+    publicPath={`/zuechter/${breeder.subdomain ?? slugify(breeder.kennelName)}`}
   >{children}</DashboardShell>
 }

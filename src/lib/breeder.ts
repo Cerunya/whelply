@@ -17,7 +17,7 @@ export async function getBreederBySlug(slug: string) {
         select: { verband: true, mitgliedsnummer: true },
       },
       media: {
-        where: { purpose: { in: ['header', 'background'] } },
+        where: { purpose: { in: ['header', 'background', 'logo'] } },
         select: { url: true, purpose: true },
 
 
