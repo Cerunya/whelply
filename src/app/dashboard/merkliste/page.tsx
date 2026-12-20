@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import { slugify } from '@/lib/slugify'
+import { getBreederCanonicalUrl } from '@/lib/subdomain'
 import BookmarkButton from '@/components/BookmarkButton'
 
 export const dynamic = 'force-dynamic'
@@ -19,14 +20,14 @@ export default async function MerklistePage() {
         include: {
           breed: { select: { nameDe: true } },
           media: { where: { isPrimary: true }, take: 1, select: { url: true } },
-          breeder: { select: { kennelName: true } },
+          breeder: { select: { kennelName: true, subdomain: true } },
         },
       },
       litter: {
         include: {
           breed: { select: { nameDe: true } },
           media: { take: 1, select: { url: true } },
-          breeder: { select: { kennelName: true } },
+          breeder: { select: { kennelName: true, subdomain: true } },
         },
       },
       breeder: {
@@ -84,7 +85,7 @@ export default async function MerklistePage() {
               <div className="space-y-3">
                 {litters.map((b) => (
                   <div key={b.id} className="flex items-center gap-4 bg-white rounded-xl border border-cream-deep p-4">
-                    <Link href={`/zuechter/${slugify(b.litter!.breeder.kennelName)}/wuerfe/${b.litter!.id}`} className="flex items-center gap-4 flex-1 hover:opacity-80 transition-opacity">
+                    <Link href={getBreederCanonicalUrl(b.litter!.breeder.subdomain, slugify(b.litter!.breeder.kennelName), `/wuerfe/${b.litter!.id}`)} className="flex items-center gap-4 flex-1 hover:opacity-80 transition-opacity">
                       {b.litter!.media[0]?.url
                         ? <img src={b.litter!.media[0].url} alt="" className="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
                         : <div className="w-16 h-16 rounded-lg bg-cream-dark flex-shrink-0" />
@@ -107,7 +108,7 @@ export default async function MerklistePage() {
               <div className="space-y-3">
                 {breeders.map((b) => (
                   <div key={b.id} className="flex items-center gap-4 bg-white rounded-xl border border-cream-deep p-4">
-                    <Link href={`/zuechter/${slugify(b.breeder!.kennelName)}`} className="flex items-center gap-4 flex-1 hover:opacity-80 transition-opacity">
+                    <Link href={getBreederCanonicalUrl(b.breeder!.subdomain, slugify(b.breeder!.kennelName))} className="flex items-center gap-4 flex-1 hover:opacity-80 transition-opacity">
                       {b.breeder!.media[0]?.url
                         ? <img src={b.breeder!.media[0].url} alt="" className="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
                         : <div className="w-16 h-16 rounded-lg bg-cream-dark flex-shrink-0" />

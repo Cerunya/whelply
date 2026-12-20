@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import BreederImageUploader from './BreederImageUploader'
 import SaveToast from './SaveToast'
+import { getBreederCanonicalUrl } from '@/lib/subdomain'
 
 type BreederTheme = {
   subdomain: string | null
@@ -197,7 +198,7 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
   const inputClass = 'w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition-colors'
 
   // Oeffentliche Zuechterseite: gespeicherte Subdomain oder Fallback auf den Kennelname-Slug
-  const publicPath = `/zuechter/${breeder.subdomain ?? breeder.zuechterSlug}`
+  const publicPath = getBreederCanonicalUrl(breeder.subdomain, breeder.zuechterSlug)
   const previewFonts = Array.from(new Set([...FONT_OPTIONS.map((font) => font.value), themeFont].filter(Boolean)))
   const previewFontUrl = `https://fonts.googleapis.com/css2?${previewFonts.map((font) => `family=${encodeURIComponent(font)}:wght@400;700`).join('&')}&display=swap`
 

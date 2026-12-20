@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
+import { getBreederCanonicalUrl } from '@/lib/subdomain'
+import { slugify } from '@/lib/slugify'
 
 const BASE = process.env.NEXT_PUBLIC_APP_URL || 'https://whelply.de'
 
@@ -62,11 +64,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Züchter-Profile
   const breeders = await prisma.breederProfile.findMany({
-    where: { isActive: true, isPublished: true, subdomain: { not: null } },
-    select: { subdomain: true, updatedAt: true },
+    where: { isActive: true, isPublished: true },
+    select: { kennelName: true, subdomain: true, updatedAt: true },
   })
   const breederPages: MetadataRoute.Sitemap = breeders.map((b) => ({
-    url: `${BASE}/zuechter/${b.subdomain}`,
+    url: getBreederCanonicalUrl(b.subdomain, slugify(b.kennelName)),
     lastModified: b.updatedAt,
     changeFrequency: 'weekly',
     priority: 0.7,

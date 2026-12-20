@@ -2,6 +2,7 @@ import { auth, signOut } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { getBreederCanonicalUrl } from '@/lib/subdomain'
 import { slugify } from '@/lib/slugify'
 import BreederStatusToggles from '@/components/BreederStatusToggles'
 import { getBoostSettings, formatBoostPrice } from '@/lib/boost'
@@ -129,7 +130,7 @@ export default async function DashboardPage() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-honey text-forest-dark"><DashboardIcon name="litter" /></span>
           <span><span className="block font-serif text-2xl font-bold">Whelply</span><span className="block text-[10px] text-white/60">Züchterdashboard</span></span>
         </Link>
-        <DashboardSidebarNav unreadCount={unreadCount} overviewPage publicPath={`/zuechter/${breeder.subdomain ?? slugify(breeder.kennelName)}`} />
+        <DashboardSidebarNav unreadCount={unreadCount} overviewPage publicPath={getBreederCanonicalUrl(breeder.subdomain, slugify(breeder.kennelName))} />
         <div className="mt-auto space-y-1 border-t border-white/10 pt-5">
           <Link href="/dashboard/profil" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="settings" className="h-[18px] w-[18px]" />Einstellungen</Link>
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="website" className="h-[18px] w-[18px]" />Zur Website</Link>
@@ -230,7 +231,7 @@ export default async function DashboardPage() {
             <aside className="space-y-5">
               <section id="zuechterseite" className="scroll-mt-24 overflow-hidden rounded-2xl border border-cream-deep bg-white">
                 <div className="relative flex h-24 items-center justify-center overflow-hidden bg-forest"><span className="flex h-12 w-12 -rotate-3 items-center justify-center rounded-2xl bg-cream text-forest shadow-sm"><DashboardIcon name="profile" className="h-6 w-6" /></span></div>
-                <div className="p-5"><h2 className="font-serif text-lg font-bold text-forest">{breeder.kennelName}</h2><p className="mt-1.5 flex items-center gap-1.5 text-xs text-stone-400"><DashboardIcon name="location" className="h-3.5 w-3.5" />{breeder.city || 'Deutschland'}{breeder.state ? `, ${breeder.state}` : ''}</p><Link href={`/zuechter/${slugify(breeder.kennelName)}`} target="_blank" className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-forest/20 text-xs font-bold text-forest hover:bg-forest/5">Züchterseite ansehen<DashboardIcon name="website" className="h-4 w-4" /></Link>
+                <div className="p-5"><h2 className="font-serif text-lg font-bold text-forest">{breeder.kennelName}</h2><p className="mt-1.5 flex items-center gap-1.5 text-xs text-stone-400"><DashboardIcon name="location" className="h-3.5 w-3.5" />{breeder.city || 'Deutschland'}{breeder.state ? `, ${breeder.state}` : ''}</p><Link href={getBreederCanonicalUrl(breeder.subdomain, slugify(breeder.kennelName))} target="_blank" className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-forest/20 text-xs font-bold text-forest hover:bg-forest/5">Züchterseite ansehen<DashboardIcon name="website" className="h-4 w-4" /></Link>
                   <div className="mt-4 grid grid-cols-3 gap-2">{[{ label: 'Profil', href: '/dashboard/profil', icon: 'user' as const },{ label: 'Über uns', href: '/dashboard/ueber-uns', icon: 'listing' as const },{ label: 'Branding', href: '/dashboard/theme', icon: 'palette' as const },{ label: 'Aktuelles', href: '/dashboard/news', icon: 'news' as const },{ label: 'Galerie', href: '/dashboard/galerie', icon: 'gallery' as const },{ label: 'Nachrichten', href: '/dashboard/nachrichten', icon: 'messages' as const }].map((item) => <Link key={item.label} href={item.href} className="relative flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-xl border border-cream-deep bg-cream/60 px-1 text-center text-[10px] font-semibold text-forest hover:border-forest/30 hover:bg-forest/5"><DashboardIcon name={item.icon} className="h-[18px] w-[18px]" />{item.label}{item.label === 'Nachrichten' && unreadCount > 0 && <span className="absolute right-1.5 top-1.5 rounded-full bg-honey px-1.5 text-[8px] font-bold text-forest-dark">{unreadCount}</span>}</Link>)}</div>
                   <div className="mt-5 border-t border-cream-deep pt-4 [&>div]:w-full [&_label]:justify-between"><BreederStatusToggles initialPublished={breeder.isPublished ?? true} initialActive={breeder.isActive ?? true} /></div>
                 </div>
