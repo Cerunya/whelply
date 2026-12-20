@@ -7,6 +7,7 @@ import BreederStatusToggles from '@/components/BreederStatusToggles'
 import { getBoostSettings, formatBoostPrice } from '@/lib/boost'
 import OnboardingChecklist from '@/components/OnboardingChecklist'
 import DashboardIcon from '@/components/DashboardIcon'
+import DashboardSidebarNav from '@/components/DashboardSidebarNav'
 
 export const dynamic = 'force-dynamic'
 
@@ -128,10 +129,7 @@ export default async function DashboardPage() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-honey text-forest-dark"><DashboardIcon name="litter" /></span>
           <span><span className="block font-serif text-2xl font-bold">Whelply</span><span className="block text-[10px] text-white/60">Züchterdashboard</span></span>
         </Link>
-        <nav className="space-y-1.5" aria-label="Dashboard-Navigation">
-          {navItems.map((item, index) => <Link key={item.label} href={item.href} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${index === 0 ? 'bg-cream text-forest' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}><DashboardIcon name={item.icon} className="h-[19px] w-[19px]" />{item.label}</Link>)}
-          <Link href="/dashboard/nachrichten" className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/70 transition-colors hover:bg-white/10 hover:text-white"><DashboardIcon name="messages" className="h-[19px] w-[19px]" /><span className="flex-1">Nachrichten</span>{unreadCount > 0 && <span className="rounded-full bg-honey px-2 py-0.5 text-[10px] font-bold text-forest-dark">{unreadCount > 9 ? '9+' : unreadCount}</span>}</Link>
-        </nav>
+        <DashboardSidebarNav unreadCount={unreadCount} overviewPage />
         <div className="mt-auto space-y-1 border-t border-white/10 pt-5">
           <Link href="/dashboard/profil" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="settings" className="h-[18px] w-[18px]" />Einstellungen</Link>
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="website" className="h-[18px] w-[18px]" />Zur Website</Link>

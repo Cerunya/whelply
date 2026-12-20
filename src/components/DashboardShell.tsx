@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import DashboardIcon from './DashboardIcon'
+import DashboardSidebarNav from './DashboardSidebarNav'
 import { signOutAction } from '@/app/actions/auth'
 
 type Props = {
@@ -35,15 +36,11 @@ export default function DashboardShell({ kennelName, city, plan, unreadCount, is
   if (pathname === '/dashboard' || pathname === '/dashboard/nutzer' || pathname === '/dashboard/merkliste') return children
   const title = pageTitles.find(([part]) => pathname.includes(part))?.[1] ?? 'Züchterdashboard'
   const isActive = (item: typeof navItems[number]) => item.match(pathname)
-  const messagesActive = pathname.includes('/nachrichten')
 
   return <div className="min-h-screen bg-[#F7F5EF] font-sans text-stone-800">
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-[#122619] px-4 py-6 text-white lg:flex">
       <Link href="/" className="mb-8 flex items-center gap-3 px-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-honey text-forest-dark"><DashboardIcon name="litter" /></span><span><span className="block font-serif text-2xl font-bold">Whelply</span><span className="block text-[10px] text-white/60">Züchterdashboard</span></span></Link>
-      <nav className="space-y-1.5" aria-label="Dashboard-Navigation">
-        {navItems.map(item => <Link key={item.label} href={item.href} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${isActive(item) ? 'bg-cream text-forest' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}><DashboardIcon name={item.icon} className="h-[19px] w-[19px]" />{item.label}</Link>)}
-        <Link href="/dashboard/nachrichten" className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${messagesActive ? 'bg-cream text-forest' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}><DashboardIcon name="messages" className="h-[19px] w-[19px]" /><span className="flex-1">Nachrichten</span>{unreadCount > 0 && <span className="rounded-full bg-honey px-2 py-0.5 text-[10px] font-bold text-forest-dark">{unreadCount > 9 ? '9+' : unreadCount}</span>}</Link>
-      </nav>
+      <DashboardSidebarNav unreadCount={unreadCount} />
       <div className="mt-auto space-y-1 border-t border-white/10 pt-5">
         <Link href="/dashboard/profil" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="settings" className="h-[18px] w-[18px]" />Einstellungen</Link>
         <Link href="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-medium text-white/65 hover:bg-white/10 hover:text-white"><DashboardIcon name="website" className="h-[18px] w-[18px]" />Zur Website</Link>
