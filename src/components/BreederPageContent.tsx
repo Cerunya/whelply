@@ -16,7 +16,7 @@ export default function BreederPageContent({
     : { backgroundColor: 'rgba(255,255,255,0.94)' }
 
   return (
-    <div className="mx-auto w-[90%] pb-10 md:pb-16">
+    <div className="mx-auto w-[80%] pb-10 md:pb-16">
       <div
         className="rounded-b-2xl shadow-[0_20px_55px_rgba(31,45,36,0.10)] backdrop-blur-sm"
         style={panelStyle}
