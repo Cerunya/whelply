@@ -206,23 +206,26 @@ export default function ProfilForm({ breeder, verification }: { breeder: Breeder
 
 
 
-            <div>
-              <label className={labelClass}>Vorschaubild für Züchter-Verzeichnis</label>
-              <p className="text-xs text-stone-400 mb-3">
+            <div className="mt-2 border-t border-stone-100 pt-6">
+              <p className="mb-1 text-base font-semibold text-stone-900">Vorschaubild für Züchter-Verzeichnis</p>
+              <p className="text-xs text-stone-400 mb-4">
                 Erscheint als Hintergrund deiner Karte im Züchter-Verzeichnis. Querformat empfohlen, min. 600×300 px.
               </p>
-              <BreederImageUploader
-                purpose="card"
-                initialUrl={breeder.cardImageUrl}
-                label="Karten-Vorschaubild"
-                hint="Querformat empfohlen · JPG, PNG oder WebP"
-                aspect="aspect-[2/1]"
-              />
+              <div className="max-w-md">
+                <BreederImageUploader
+                  purpose="card"
+                  initialUrl={breeder.cardImageUrl}
+                  label="Karten-Vorschaubild"
+                  aspect="aspect-[2/1]"
+                  showLabel={false}
+                />
+              </div>
             </div>
 
-            <div>
-              <label className={labelClass}>Webseite</label>
+            <div className="mt-2 border-t border-stone-100 pt-6">
+              <label className="mb-3 block text-base font-semibold text-stone-900" htmlFor="website">Webseite</label>
               <input
+                id="website"
                 type="url"
                 name="website"
                 value={form.website}
@@ -232,8 +235,8 @@ export default function ProfilForm({ breeder, verification }: { breeder: Breeder
               />
             </div>
 
-            <div>
-              <p className="text-sm font-semibold text-stone-700 mb-3">Social Media</p>
+            <div className="mt-2 border-t border-stone-100 pt-6">
+              <p className="mb-3 text-base font-semibold text-stone-900">Social Media</p>
               <div className="space-y-3">
                 {[
                   { key: 'socialInstagram', label: 'Instagram', placeholder: 'https://instagram.com/deinname' },
@@ -256,9 +259,9 @@ export default function ProfilForm({ breeder, verification }: { breeder: Breeder
               </div>
             </div>
 
-            <div>
+            <div className="mt-2 border-t border-stone-100 pt-6">
               <div className="mb-3">
-                <p className="text-sm font-semibold text-stone-700">Zuchtverbände</p>
+                <p className="text-base font-semibold text-stone-900">Zuchtverbände</p>
                 <p className="mt-1 text-xs text-stone-400">
                   Füge für jede Rasse beziehungsweise Mitgliedschaft einen Verband hinzu. Die Mitgliedsnummer ist optional und kann pro Verband abweichen.
                 </p>

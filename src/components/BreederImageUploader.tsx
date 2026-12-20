@@ -9,12 +9,14 @@ export default function BreederImageUploader({
   label,
   hint,
   aspect = 'aspect-video',
+  showLabel = true,
 }: {
   purpose: 'header' | 'background' | 'card'
   initialUrl?: string | null
   label: string
   hint?: string
   aspect?: string
+  showLabel?: boolean
 }) {
   const [url, setUrl] = useState<string | null>(initialUrl ?? null)
   const [uploading, setUploading] = useState(false)
@@ -75,8 +77,8 @@ export default function BreederImageUploader({
 
   return (
     <div>
-      <p className="text-sm font-semibold text-stone-700 mb-1">{label}</p>
-      {hint && <p className="text-xs text-stone-400 mb-2">{hint}</p>}
+      {showLabel && <p className="text-sm font-semibold text-stone-700 mb-1">{label}</p>}
+      {showLabel && hint && <p className="text-xs text-stone-400 mb-2">{hint}</p>}
       <div
         onDrop={(e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0] ?? null) }}
         onDragOver={(e) => e.preventDefault()}
