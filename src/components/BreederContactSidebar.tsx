@@ -43,7 +43,7 @@ export default function BreederContactSidebar({
   const shownVerbaende = verbaende.length > 0 ? verbaende : (verband ? verband.split('|') : [])
 
   return (
-    <div className="sticky top-20 bg-white/95 backdrop-blur-sm rounded-2xl border border-cream-deep shadow-sm p-6 space-y-5">
+    <div className="sticky top-24 bg-white/95 backdrop-blur-sm rounded-2xl border border-cream-deep shadow-sm p-6 space-y-5">
 
       {/* Name + optionaler Vor-/Nachname */}
       <div className="space-y-1">
