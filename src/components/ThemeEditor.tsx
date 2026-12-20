@@ -198,9 +198,12 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
 
   // Oeffentliche Zuechterseite: gespeicherte Subdomain oder Fallback auf den Kennelname-Slug
   const publicPath = `/zuechter/${breeder.subdomain ?? breeder.zuechterSlug}`
+  const previewFonts = Array.from(new Set([...FONT_OPTIONS.map((font) => font.value), themeFont].filter(Boolean)))
+  const previewFontUrl = `https://fonts.googleapis.com/css2?${previewFonts.map((font) => `family=${encodeURIComponent(font)}:wght@400;700`).join('&')}&display=swap`
 
   return (
     <div className="min-h-screen bg-cream font-sans">
+      <link rel="stylesheet" href={previewFontUrl} />
       <main className="max-w-7xl mx-auto px-4 py-10 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="font-serif text-2xl font-bold text-stone-900">Theme &amp; Branding</h1>
