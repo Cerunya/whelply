@@ -100,7 +100,7 @@ export default function BreederPageHeader({
           }}
         />
 
-        <div className={`relative mx-auto flex w-full max-w-[2200px] flex-col gap-4 px-8 pb-16 pt-12 sm:px-10 ${alignClass}`}>
+        <div className={`relative mx-auto flex w-[90%] flex-col gap-4 px-0 pb-16 pt-12 ${alignClass}`}>
           {uniqueBreeds.length > 0 && (
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90 sm:text-xs">
               {uniqueBreeds.join(' · ')}
