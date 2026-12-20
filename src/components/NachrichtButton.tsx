@@ -9,12 +9,16 @@ export default function NachrichtButton({
   isLoggedIn,
   isOwnProfile,
   variant = 'light',
+  accentColor,
+  accentTextColor,
 }: {
   breederId: string
   kennelName: string
   isLoggedIn: boolean
   isOwnProfile: boolean
   variant?: 'light' | 'dark' | 'editorial'
+  accentColor?: string
+  accentTextColor?: string
 }) {
   const [open, setOpen] = useState(false)
   const [content, setContent] = useState('')
@@ -48,6 +52,7 @@ export default function NachrichtButton({
     <>
       <button
         onClick={() => isLoggedIn ? setOpen(true) : router.push('/login')}
+        style={variant === 'editorial' && accentColor ? { backgroundColor: accentColor, color: accentTextColor } : undefined}
         className={`w-full text-sm transition-all ${
           variant === 'dark'
             ? 'py-3 rounded-full font-bold bg-white/15 text-white hover:bg-white/25'

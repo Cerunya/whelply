@@ -1,5 +1,6 @@
 'use client'
 
+import type { CSSProperties } from 'react'
 import NachrichtButton from './NachrichtButton'
 
 type BreederContactSidebarProps = {
@@ -31,66 +32,88 @@ type BreederContactSidebarProps = {
   isOwnProfile?: boolean
 }
 
+function readableText(color: string) {
+  const hex = color.replace('#', '')
+  if (!/^[0-9a-f]{6}$/i.test(hex)) return '#fffaf2'
+  const [r, g, b] = [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return luminance > 0.58 ? '#26372e' : '#fffaf2'
+}
+
 export default function BreederContactSidebar({
   kennelName, displayName, fullName, showFullName,
   city, state, street, zip, showAddress,
   phone, showPhone, website,
   socialInstagram, socialFacebook, socialTiktok, socialYoutube,
-  verband, verbaende = [], verificationLevel, diditStatus, themeAccentColor,
+  verband, verbaende = [], verificationLevel, diditStatus,
+  themeColor, themeAccentColor,
   breederId, isLoggedIn = false, isOwnProfile = false,
 }: BreederContactSidebarProps) {
   const shownName = displayName || kennelName
-  const shownVerbaende = verbaende.length > 0 ? verbaende : (verband ? verband.split('|') : [])
+  const shownVerbaende = verbaende.length > 0 ? verbaende : (verband ? verband.split('|').filter(Boolean) : [])
   const hasVerification = diditStatus === 'approved' || verificationLevel === 'doc_verified'
+  const background = themeColor || '#243d31'
+  const foreground = readableText(background)
+  const accent = themeAccentColor || '#d6aa5e'
+  const accentText = readableText(accent)
+  const muted = foreground === '#26372e' ? '#526158' : '#d2dad3'
+  const contactStyle = {
+    '--contact-bg': background,
+    '--contact-fg': foreground,
+    '--contact-muted': muted,
+    '--contact-accent': accent,
+  } as CSSProperties
 
   return (
-    <aside className="sticky top-24 border-t-2 pt-5" style={{ borderTopColor: themeAccentColor || '#C8861A' }}>
-      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: themeAccentColor || '#C8861A' }}>Kontakt</p>
-      <h2 className="mb-4 font-serif text-[25px] font-medium leading-tight text-stone-900">{shownName}</h2>
-      {showFullName && fullName && <p className="-mt-2 mb-4 text-sm text-stone-500">{fullName}</p>}
+    <aside className="breeder-contact-v3 sticky top-24" style={contactStyle}>
+      <p className="contact-kicker">Direkter Draht</p>
+      <h2 className="contact-name">{shownName}</h2>
+      <p className="contact-intro">Persönlicher Kontakt zu unserer Zucht.</p>
 
-      <div className="mb-6 space-y-3 text-sm leading-relaxed text-stone-600">
+      <div className="contact-details">
+        {showFullName && fullName && <p className="contact-person">{fullName}</p>}
         {showAddress && (street || city) && (
-          <div className="flex items-start gap-2.5">
-            <svg className="mt-1 h-4 w-4 flex-shrink-0 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+          <div className="contact-row">
+            <svg className="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
             <p>{street && <>{street}<br /></>}{[zip, city].filter(Boolean).join(' ')}{state && <><br />{state}</>}</p>
           </div>
         )}
         {showPhone && phone && (
-          <a href={`tel:${phone}`} className="flex items-center gap-2.5 transition-colors hover:text-forest">
-            <svg className="h-4 w-4 flex-shrink-0 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-            {phone}
+          <a href={`tel:${phone}`} className="contact-row contact-link">
+            <svg className="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+            <span className="break-words">{phone}</span>
           </a>
         )}
         {website && (
-          <a href={website.startsWith('http') ? website : `https://${website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-forest hover:underline">
-            <svg className="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" /></svg>
-            <span className="max-w-[205px] truncate">{website.replace(/^https?:\/\//, '')}</span>
+          <a href={website.startsWith('http') ? website : `https://${website}`} target="_blank" rel="noopener noreferrer" className="contact-row contact-link">
+            <svg className="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" /></svg>
+            <span className="contact-url">{website.replace(/^https?:\/\//, '')}</span>
           </a>
         )}
       </div>
 
       {breederId && (
-        <NachrichtButton breederId={breederId} kennelName={kennelName} isLoggedIn={isLoggedIn} isOwnProfile={isOwnProfile} variant="editorial" />
+        <NachrichtButton breederId={breederId} kennelName={kennelName} isLoggedIn={isLoggedIn} isOwnProfile={isOwnProfile} variant="editorial" accentColor={accent} accentTextColor={accentText} />
       )}
 
       {(socialInstagram || socialFacebook || socialTiktok || socialYoutube) && (
-        <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-stone-600">
-          {socialInstagram && <a href={`https://instagram.com/${socialInstagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-forest hover:underline">Instagram ↗</a>}
-          {socialFacebook && <a href={`https://facebook.com/${socialFacebook}`} target="_blank" rel="noopener noreferrer" className="hover:text-forest hover:underline">Facebook ↗</a>}
-          {socialYoutube && <a href={`https://youtube.com/@${socialYoutube}`} target="_blank" rel="noopener noreferrer" className="hover:text-forest hover:underline">YouTube ↗</a>}
-          {socialTiktok && <a href={`https://tiktok.com/@${socialTiktok}`} target="_blank" rel="noopener noreferrer" className="hover:text-forest hover:underline">TikTok ↗</a>}
+        <div className="contact-socials">
+          {socialInstagram && <a href={`https://instagram.com/${socialInstagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}
+          {socialFacebook && <a href={`https://facebook.com/${socialFacebook}`} target="_blank" rel="noopener noreferrer">Facebook ↗</a>}
+          {socialYoutube && <a href={`https://youtube.com/@${socialYoutube}`} target="_blank" rel="noopener noreferrer">YouTube ↗</a>}
+          {socialTiktok && <a href={`https://tiktok.com/@${socialTiktok}`} target="_blank" rel="noopener noreferrer">TikTok ↗</a>}
         </div>
       )}
 
       {(shownVerbaende.length > 0 || hasVerification) && (
-        <div className="mt-6 space-y-3 border-t border-cream-deep pt-4">
-          {shownVerbaende.length > 0 && <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">{shownVerbaende.join(' · ')}</p>}
-          {diditStatus === 'approved' && <a href="/badges#id-geprueft" className="block text-xs text-stone-500 transition-colors hover:text-green-700">✓ Identität geprüft</a>}
-          {verificationLevel === 'doc_verified' && <a href="/badges#zucht-verifiziert" className="block text-xs text-stone-500 transition-colors hover:text-green-700">✓ Zucht verifiziert</a>}
+        <div className="contact-meta">
+          {shownVerbaende.length > 0 && (
+            <div className="contact-clubs" aria-label="Zuchtvereine">
+              {shownVerbaende.map((club) => <p key={club}>{club}</p>)}
+            </div>
+          )}
+          {diditStatus === 'approved' && <a href="/badges#id-geprueft" className="contact-verification">✓ <span><b>Identität geprüft</b><small>Identitätsnachweis geprüft</small></span></a>}
+          {verificationLevel === 'doc_verified' && <a href="/badges#zucht-verifiziert" className="contact-verification">✓ <span><b>Zucht verifiziert</b><small>Identität und Zuchtnachweise geprüft</small></span></a>}
         </div>
       )}
     </aside>

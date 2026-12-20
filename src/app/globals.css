@@ -60,3 +60,151 @@ body {
     padding-right: 0;
   }
 }
+
+/* Profil 3: redaktioneller Inhalt ausschließlich aus den vorhandenen Editor-Daten. */
+.breeder-profile-heading {
+  margin: 0 0 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #EDE4CE;
+  line-height: 1.1;
+}
+
+.breeder-profile-copy {
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.breeder-profile-copy .my-4:has(img) {
+  width: 100%;
+  margin: 32px 0;
+  align-items: stretch;
+}
+
+.breeder-profile-copy img {
+  width: 100%;
+  height: min(55vw, 520px);
+  max-height: none !important;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.breeder-profile-copy .my-4:has(img) p {
+  margin-top: 2px;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: .03em;
+  color: #78716c;
+}
+
+.breeder-contact-v3 {
+  padding: 28px 24px;
+  border-radius: 4px;
+  background: var(--contact-bg);
+  color: var(--contact-fg);
+}
+
+.breeder-contact-v3 .contact-kicker {
+  margin-bottom: 13px;
+  color: var(--contact-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.breeder-contact-v3 .contact-name {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.breeder-contact-v3 .contact-intro {
+  margin: 0 0 22px;
+  color: var(--contact-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.breeder-contact-v3 .contact-details {
+  margin-bottom: 24px;
+  color: var(--contact-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.breeder-contact-v3 .contact-person {
+  margin-bottom: 8px;
+  color: var(--contact-fg);
+  font-weight: 600;
+}
+
+.breeder-contact-v3 .contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.breeder-contact-v3 .contact-row p { margin: 0; }
+.breeder-contact-v3 .contact-icon { width: 16px; height: 16px; margin-top: 4px; flex-shrink: 0; }
+.breeder-contact-v3 .contact-link:hover { color: var(--contact-fg); }
+.breeder-contact-v3 .contact-url { overflow-wrap: anywhere; }
+
+.breeder-contact-v3 .contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.breeder-contact-v3 .contact-socials a:hover { color: var(--contact-accent); }
+
+.breeder-contact-v3 .contact-meta {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--contact-fg) 22%, transparent);
+}
+
+.breeder-contact-v3 .contact-clubs {
+  display: grid;
+  gap: 7px;
+  color: var(--contact-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+.breeder-contact-v3 .contact-clubs p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.breeder-contact-v3 .contact-verification {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--contact-fg);
+  font-size: 13px;
+}
+
+.breeder-contact-v3 .contact-verification b,
+.breeder-contact-v3 .contact-verification small { display: block; }
+.breeder-contact-v3 .contact-verification b { font-size: 12px; }
+.breeder-contact-v3 .contact-verification small { margin-top: 3px; color: var(--contact-muted); font-size: 10px; line-height: 1.45; }
+
+@media (max-width: 639px) {
+  .breeder-profile-heading { font-size: 32px; }
+  .breeder-profile-copy img { height: 280px; }
+}

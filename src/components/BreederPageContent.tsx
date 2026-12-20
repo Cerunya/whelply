@@ -22,9 +22,9 @@ export default function BreederPageContent({
         style={panelStyle}
       >
         {sidebar ? (
-          <div className="flex items-start gap-10 p-6 sm:p-8 md:p-[42px]">
+          <div className="flex flex-col items-start gap-10 p-6 sm:p-8 md:p-[42px] lg:flex-row">
             <div className="breeder-content-main min-w-0 flex-1">{children}</div>
-            <div className="hidden w-[260px] flex-shrink-0 lg:block">{sidebar}</div>
+            <div className="w-full flex-shrink-0 lg:w-[260px]">{sidebar}</div>
           </div>
         ) : (
           <div className="breeder-content-main p-6 sm:p-8 md:p-[42px]">{children}</div>

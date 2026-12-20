@@ -74,9 +74,9 @@ export default async function ZuechterProfilPage({
         }>
           {/* Bio */}
           {breeder.bio && (
-            <div className="bg-white rounded-2xl border border-cream-deep p-7 mb-6">
-              <h2 className="font-serif text-xl font-bold text-stone-900 mb-3">Über uns</h2>
-              <div className="text-stone-600 text-sm leading-relaxed">
+            <div className="breeder-profile-story bg-white rounded-2xl border border-cream-deep p-7 mb-6">
+              <h2 className="breeder-profile-heading font-serif text-4xl font-medium tracking-[-0.03em] text-stone-900">Über uns</h2>
+              <div className="breeder-profile-copy text-stone-600">
                 {renderRichText(breeder.bio)}
               </div>
               {breeder.website && (
