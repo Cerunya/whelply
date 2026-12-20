@@ -14,7 +14,7 @@ export default function NachrichtButton({
   kennelName: string
   isLoggedIn: boolean
   isOwnProfile: boolean
-  variant?: 'light' | 'dark'
+  variant?: 'light' | 'dark' | 'editorial'
 }) {
   const [open, setOpen] = useState(false)
   const [content, setContent] = useState('')
@@ -48,13 +48,15 @@ export default function NachrichtButton({
     <>
       <button
         onClick={() => isLoggedIn ? setOpen(true) : router.push('/login')}
-        className={`w-full text-sm transition-colors ${
+        className={`w-full text-sm transition-all ${
           variant === 'dark'
             ? 'py-3 rounded-full font-bold bg-white/15 text-white hover:bg-white/25'
-            : 'px-4 py-2.5 rounded-xl font-semibold text-forest border-2 border-forest/30 hover:bg-forest/5'
+            : variant === 'editorial'
+              ? 'flex min-h-12 items-center justify-between rounded-lg bg-forest px-4 py-3 text-left font-semibold text-white hover:-translate-y-0.5 hover:bg-forest-light'
+              : 'px-4 py-2.5 rounded-xl font-semibold text-forest border-2 border-forest/30 hover:bg-forest/5'
         }`}
       >
-        Nachricht schreiben
+        <span>Nachricht schreiben</span>{variant === 'editorial' && <span aria-hidden="true">↗</span>}
       </button>
 
       {open && (

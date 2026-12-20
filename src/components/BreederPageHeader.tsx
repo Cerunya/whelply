@@ -39,7 +39,7 @@ export default function BreederPageHeader({
   const logoImage = breeder.media.find((m) => m.purpose === 'logo')?.url
   const themeColor = breeder.themeColor || '#173f2c'
   const accentColor = breeder.themeAccentColor || '#e0a72e'
-  const navColor = breeder.themeNavColor || themeColor
+  const navColor = '#24352c'
   const font = breeder.themeFont || null
   const align = (breeder.themeAlign as 'left' | 'center' | 'right' | null) || 'left'
   const isVerified = breeder.verificationLevel === 'doc_verified' || breeder.diditStatus === 'approved'
@@ -96,11 +96,11 @@ export default function BreederPageHeader({
         <div
           className="absolute inset-0 -z-10"
           style={{
-            background: `linear-gradient(90deg, ${themeColor}F2 0%, ${themeColor}A6 48%, ${themeColor}24 84%), linear-gradient(0deg, ${themeColor}A6 0%, transparent 58%)`,
+            background: 'linear-gradient(90deg, rgba(17, 24, 20, 0.88) 0%, rgba(17, 24, 20, 0.52) 48%, rgba(17, 24, 20, 0.08) 84%), linear-gradient(0deg, rgba(17, 24, 20, 0.55) 0%, transparent 58%)',
           }}
         />
 
-        <div className={`relative mx-auto flex w-full max-w-[1180px] flex-col gap-4 px-5 pb-16 pt-12 sm:px-8 ${alignClass}`}>
+        <div className={`relative mx-auto flex w-full max-w-[2200px] flex-col gap-4 px-8 pb-16 pt-12 sm:px-10 ${alignClass}`}>
           {uniqueBreeds.length > 0 && (
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90 sm:text-xs">
               {uniqueBreeds.join(' · ')}
