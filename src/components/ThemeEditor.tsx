@@ -240,44 +240,6 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
           {subdomainStatus === 'unchanged' && breeder.subdomain && <p className="text-xs text-stone-400 mt-1.5">Aktuell reserviert fuer dich.</p>}
         </div>
 
-        {/* Logo */}
-        <div className="bg-white rounded-2xl border border-cream-deep p-6">
-          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Logo</h2>
-          <p className="text-sm text-stone-400 mb-4">Wähle, ob dein Zuchtname als Text oder ein eigenes Bildlogo angezeigt werden soll.</p>
-          <div className="mb-5 grid grid-cols-2 gap-3 sm:max-w-md">
-            {([
-              { value: 'text', label: 'Textlogo' },
-              { value: 'image', label: 'Bildlogo' },
-            ] as const).map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => selectLogoMode(option.value)}
-                aria-pressed={logoMode === option.value}
-                className={`rounded-xl border-2 px-4 py-3 text-sm font-semibold transition-colors ${logoMode === option.value ? 'border-forest bg-cream text-forest' : 'border-stone-200 text-stone-500 hover:border-stone-300'}`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-          {logoMode === 'text' ? (
-            <div className="rounded-xl bg-cream px-4 py-5">
-              <p className="font-serif text-2xl font-bold text-stone-800">{breeder.kennelName}</p>
-              <p className="mt-1 text-xs text-stone-400">Der Zuchtname verwendet die unten gewählte Schriftart.</p>
-            </div>
-          ) : (
-            <div className="max-w-md">
-              <BreederImageUploader
-                purpose="logo"
-                initialUrl={logoImageUrl}
-                label="Bildlogo"
-                hint="PNG oder WebP mit transparentem Hintergrund eignet sich besonders gut."
-                aspect="aspect-[3/1]"
-              />
-            </div>
-          )}
-        </div>
-
         {/* Farben - alle zusammen */}
         <div className="bg-white rounded-2xl border border-cream-deep p-6 space-y-8">
           <h2 className="font-serif text-lg font-bold text-stone-900">Farben</h2>
@@ -426,37 +388,59 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
 
         {/* Schriftart */}
         <div className="bg-white rounded-2xl border border-cream-deep p-6">
-          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Schriftart (Zuchtname)</h2>
-          <p className="text-sm text-stone-400 mb-1">
-            Schriftart fuer den grossen Zuechternamen im Hero-Bereich.
-          </p>
-          <p className="text-xs text-stone-400 mb-4">
-            Weitere Schriften auf{' '}
-            <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" className="text-forest underline">
-              fonts.google.com
-            </a>
-            {' '}-- Namen unten eintragen.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
-            {FONT_OPTIONS.map((f) => (
-              <button key={f.value} type="button"
-                onClick={() => setThemeFont(f.value)}
-                className={`px-3 py-2 rounded-xl text-sm border-2 transition-colors text-left ${themeFont === f.value ? 'border-forest bg-cream' : 'border-stone-200 hover:border-stone-300'}`}
-                style={{ fontFamily: f.value ? `'${f.value}', serif` : 'Georgia, serif' }}>
-                {f.label}
+          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Logo &amp; Schriftart (Zuchtname)</h2>
+          <p className="text-sm text-stone-400 mb-4">Wähle ein Textlogo mit eigener Schriftart oder lade stattdessen ein Bildlogo hoch.</p>
+          <div className="mb-5 grid grid-cols-2 gap-3 sm:max-w-md">
+            {([
+              { value: 'text', label: 'Textlogo' },
+              { value: 'image', label: 'Bildlogo' },
+            ] as const).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => selectLogoMode(option.value)}
+                aria-pressed={logoMode === option.value}
+                className={`rounded-xl border-2 px-4 py-3 text-sm font-semibold transition-colors ${logoMode === option.value ? 'border-forest bg-cream text-forest' : 'border-stone-200 text-stone-500 hover:border-stone-300'}`}
+              >
+                {option.label}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2">
-            <input type="text" value={themeFont}
-              onChange={(e) => setThemeFont(e.target.value)}
-              placeholder="Eigener Google-Font-Name"
-              className={inputClass} />
-          </div>
-          {themeFont && (
-            <p className="mt-3 text-2xl font-bold text-stone-700" style={{ fontFamily: `'${themeFont}', serif` }}>
-              {breeder.kennelName} Vorschau
-            </p>
+          {logoMode === 'text' ? (
+            <>
+              <p className="text-xs text-stone-400 mb-4">
+                Weitere Schriften auf{' '}
+                <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" className="text-forest underline">fonts.google.com</a>
+                {' '}– Namen unten eintragen.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+                {FONT_OPTIONS.map((f) => (
+                  <button key={f.value} type="button"
+                    onClick={() => setThemeFont(f.value)}
+                    className={`px-3 py-2 rounded-xl text-sm border-2 transition-colors text-left ${themeFont === f.value ? 'border-forest bg-cream' : 'border-stone-200 hover:border-stone-300'}`}
+                    style={{ fontFamily: f.value ? `'${f.value}', serif` : 'Georgia, serif' }}>
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <input type="text" value={themeFont}
+                onChange={(e) => setThemeFont(e.target.value)}
+                placeholder="Eigener Google-Font-Name"
+                className={inputClass} />
+              <p className="mt-4 text-2xl font-bold text-stone-700" style={{ fontFamily: themeFont ? `'${themeFont}', serif` : 'Georgia, serif' }}>
+                {breeder.kennelName} Vorschau
+              </p>
+            </>
+          ) : (
+            <div className="max-w-md">
+              <BreederImageUploader
+                purpose="logo"
+                initialUrl={logoImageUrl}
+                label="Bildlogo"
+                hint="PNG oder WebP mit transparentem Hintergrund eignet sich besonders gut."
+                aspect="aspect-[3/1]"
+              />
+            </div>
           )}
         </div>
 
