@@ -3,6 +3,9 @@ import { prisma } from '@/lib/prisma'
 
 const BASE = process.env.NEXT_PUBLIC_APP_URL || 'https://whelply.de'
 
+// Die Datenbank ist beim Deployment-Build nicht erreichbar.
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
