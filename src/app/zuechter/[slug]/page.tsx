@@ -47,6 +47,10 @@ export default async function ZuechterProfilPage({
   const isOwnProfile = session?.user?.id === breeder.userId
 
   const tabs = await getBreederTabs(breeder.id)
+  const bioExcerpt = breeder.bio ? getBioExcerpt(breeder.bio, 500) : ''
+  const bioHeadline = bioExcerpt.match(/^(.{10,150}?[.!?])(?:\s|$)/)?.[1] || 'Unsere Zucht'
+  const bioTeaser = bioExcerpt.startsWith(bioHeadline) ? bioExcerpt.slice(bioHeadline.length).trim() : bioExcerpt
+  const breederDetails = [...(breeder.verband?.split('|').filter(Boolean) ?? []), breeder.state].filter(Boolean) as string[]
 
   return (
     <>
@@ -84,11 +88,29 @@ export default async function ZuechterProfilPage({
           />
         }>
           {/* Kurzer Bio-Einstieg; der vollständige redaktionelle Inhalt liegt auf der eigenen Unterseite. */}
-          {breeder.bio && (
+          {breeder.bio && breeder.themeLayout === '2a' && (
+            <section className="breeder-about-2a">
+              <div className="breeder-about-2a-heading">
+                <p className="breeder-about-2a-kicker">Über uns</p>
+                <h2>{bioHeadline}</h2>
+              </div>
+              <div className="breeder-about-2a-copy">
+                {bioTeaser && <p>{bioTeaser}</p>}
+                <Link href={`/zuechter/${params.slug}/ueber-uns`}>Weiterlesen →</Link>
+                {breederDetails.length > 0 && (
+                  <div className="breeder-about-2a-details">
+                    {breederDetails.map((detail) => <span key={detail}>{detail}</span>)}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {breeder.bio && breeder.themeLayout !== '2a' && (
             <div className="breeder-profile-story bg-white rounded-2xl border border-cream-deep p-7 mb-6">
               <h2 className="breeder-profile-heading font-serif text-4xl font-medium tracking-[-0.03em] text-stone-900">Über uns</h2>
               <div className="breeder-profile-copy text-stone-600">
-                <p>{getBioExcerpt(breeder.bio)}</p>
+                <p>{bioExcerpt}</p>
                 <Link
                   href={`/zuechter/${params.slug}/ueber-uns`}
                   className="mt-5 inline-block text-sm font-semibold text-forest hover:underline"

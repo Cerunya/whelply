@@ -355,7 +355,10 @@ body {
 
 /* 2A: dunkles Panorama-Theme in den individuell gewählten Backend-Farben. */
 body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important; }
+body:has(.breeder-header-2a) .breeder-nav-shell { width: 90%; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav { border-radius: 0; box-shadow: none; }
+body:has(.breeder-header-2a) .breeder-nav-shell > nav a { padding: 17px 22px; }
+body:has(.breeder-header-2a) .fixed > nav > div { width: 90%; padding-left: 0; padding-right: 0; }
 body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel) {
   position: relative;
   isolation: isolate;
@@ -386,6 +389,56 @@ body:has(.breeder-header-2a) .breeder-content-main .breeder-profile-story {
   background: transparent !important;
   border: 1px solid color-mix(in srgb, var(--breeder-primary) 38%, #768078) !important;
 }
+body:has(.breeder-header-2a) .breeder-about-2a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  margin-bottom: 64px;
+  padding: 44px 0 52px;
+  border-top: 1px solid color-mix(in srgb, var(--breeder-primary) 38%, #768078);
+}
+.breeder-about-2a-kicker {
+  margin: 0 0 20px;
+  color: var(--breeder-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.breeder-about-2a-heading h2 {
+  max-width: 520px;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 3.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.breeder-about-2a-copy > p {
+  margin: 0 0 20px;
+  color: #c8cbc4;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.breeder-about-2a-copy > a {
+  color: var(--breeder-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.breeder-about-2a-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.breeder-about-2a-details span {
+  max-width: 100%;
+  padding: 10px 15px;
+  border: 1px solid color-mix(in srgb, var(--breeder-primary) 38%, #768078);
+  border-radius: 999px;
+  color: #e5e5de;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-900,
 body:has(.breeder-header-2a) .breeder-content-main h1,
 body:has(.breeder-header-2a) .breeder-content-main h2,
@@ -408,6 +461,9 @@ body:has(.breeder-header-2a) .breeder-home-news-list time { color: #c8cbc4; }
 body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-mix(in srgb, var(--breeder-primary) 48%, #202824); color: var(--breeder-accent); }
 
 @media (max-width: 767px) {
+  body:has(.breeder-header-2a) .breeder-about-2a { grid-template-columns: 1fr; gap: 28px; padding: 32px 0 40px; }
+  .breeder-about-2a-heading h2 { font-size: 34px; }
+  body:has(.breeder-header-2a) .breeder-nav-shell > nav a { padding: 15px 18px; }
   .breeder-home-litter { grid-template-columns: 1fr; }
   .breeder-home-litter > img { min-height: 0; height: 250px; }
   .breeder-home-litter > div { padding: 24px; }
