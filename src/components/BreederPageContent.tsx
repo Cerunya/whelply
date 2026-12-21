@@ -18,7 +18,7 @@ export default function BreederPageContent({
   return (
     <div className="mx-auto w-[80%] pb-10 md:pb-16">
       <div
-        className="rounded-b-2xl shadow-[0_20px_55px_rgba(31,45,36,0.10)] backdrop-blur-sm"
+        className="breeder-content-panel rounded-b-2xl shadow-[0_20px_55px_rgba(31,45,36,0.10)] backdrop-blur-sm"
         style={panelStyle}
       >
         {sidebar ? (

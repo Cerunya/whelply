@@ -253,6 +253,7 @@ model BreederProfile {
   themeAlign        String?           @map("theme_align")        // "left" | "center" | "right"
   themeBgFixed      Boolean           @default(true) @map("theme_bg_fixed")
   themeBgOverlay    String?           @map("theme_bg_overlay")   // Gradient/Hintergrundfarbe hinter dem Bild
+  themeLayout       String            @default("2d") @map("theme_layout") // "2d" | "2a"
   // Social Media
   socialInstagram   String?           @map("social_instagram")
   socialFacebook    String?           @map("social_facebook")

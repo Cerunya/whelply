@@ -35,6 +35,7 @@ export default async function ThemePage() {
         themeAlign: breeder.themeAlign,
         themeBgFixed: breeder.themeBgFixed ?? true,
         themeBgOverlay: breeder.themeBgOverlay,
+        themeLayout: breeder.themeLayout === '2a' ? '2a' : '2d',
         kennelName: breeder.kennelName,
         headerImageUrl: headerImage?.url ?? null,
         backgroundImageUrl: backgroundImage?.url ?? null,

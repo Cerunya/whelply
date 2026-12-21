@@ -17,6 +17,7 @@ type BreederHeaderData = {
   themeAlign: string | null
   themeBgFixed: boolean
   themeBgOverlay: string | null
+  themeLayout: string
   media: { url: string; purpose: string | null }[]
   dogs?: { breed: { nameDe: string } }[]
 }
@@ -84,13 +85,16 @@ export default function BreederPageHeader({
           />
         </>
       ) : (
-        <div className="fixed inset-0 -z-10" style={{ backgroundColor: breeder.themeBgColor || '#FAF8F4' }} />
+        <div className="fixed inset-0 -z-10" style={{ backgroundColor: breeder.themeLayout === '2a' ? '#17251f' : breeder.themeBgColor || '#FAF8F4' }} />
       )}
 
-      {/* 2D: Der vorhandene Seitenhintergrund zieht sich durchgehend bis in den Header. */}
-      <section className="relative isolate flex h-[500px] items-center overflow-hidden sm:h-[540px] md:h-[570px]">
+      {/* 2D nutzt den freien Seitenhintergrund, 2A eine dunkle Panorama-Bühne. */}
+      <section className={`breeder-page-header relative isolate flex overflow-hidden ${breeder.themeLayout === '2a' ? 'breeder-header-2a h-[520px] items-end sm:h-[580px] md:h-[620px]' : 'h-[500px] items-center sm:h-[540px] md:h-[570px]'}`}>
         {!backgroundImage && (
           <div className="absolute inset-0 -z-20" style={{ background: `linear-gradient(135deg, ${themeColor}, #17231d)` }} />
+        )}
+        {breeder.themeLayout === '2a' && (
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,23,19,.86)_0%,rgba(12,23,19,.42)_48%,transparent_82%),linear-gradient(0deg,rgba(12,23,19,.78),transparent_60%)]" />
         )}
         <div className={`relative mx-auto flex w-[80%] flex-col gap-4 px-0 pb-16 pt-12 ${alignClass}`}>
           {uniqueBreeds.length > 0 && (

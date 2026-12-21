@@ -16,6 +16,7 @@ type BreederTheme = {
   themeAlign: string | null
   themeBgFixed: boolean
   themeBgOverlay: string | null
+  themeLayout: '2d' | '2a'
   kennelName: string
   headerImageUrl: string | null
   backgroundImageUrl: string | null
@@ -83,6 +84,7 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
   const [themeAlign, setThemeAlign] = useState(breeder.themeAlign ?? 'left')
   const [themeBgFixed, setThemeBgFixed] = useState(breeder.themeBgFixed ?? true)
   const [themeBgOverlay, setThemeBgOverlay] = useState(breeder.themeBgOverlay ?? '#1e293b')
+  const [themeLayout, setThemeLayout] = useState<'2d' | '2a'>(breeder.themeLayout ?? '2d')
   const [logoMode, setLogoMode] = useState<'text' | 'image'>(breeder.logoImageUrl ? 'image' : 'text')
   const [logoImageUrl, setLogoImageUrl] = useState(breeder.logoImageUrl)
 
@@ -158,6 +160,7 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
         themeAlign: themeAlign || null,
         themeBgFixed: themeBgFixed,
         themeBgOverlay: themeBgOverlay || null,
+        themeLayout,
       }),
     })
     const data = await res.json()
@@ -242,6 +245,38 @@ export default function ThemeEditor({ breeder }: { breeder: BreederTheme }) {
           {subdomainStatus === 'taken' && <p className="text-xs text-red-500 mt-1.5">{subdomainError}</p>}
           {subdomainStatus === 'invalid' && <p className="text-xs text-red-500 mt-1.5">{subdomainError}</p>}
           {subdomainStatus === 'unchanged' && breeder.subdomain && <p className="text-xs text-stone-400 mt-1.5">Aktuell reserviert fuer dich.</p>}
+        </div>
+
+        {/* Seitendesign */}
+        <div className="bg-white rounded-2xl border border-cream-deep p-6">
+          <h2 className="font-serif text-lg font-bold text-stone-900 mb-1">Seitendesign</h2>
+          <p className="text-sm text-stone-400 mb-5">Wähle den Grundlook deiner Züchterseite. Inhalte und Farben bleiben beim Wechsel erhalten.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {([
+              { value: '2d', title: '2D · Bildrahmen', text: 'Helle Inhaltsfläche über deinem eigenen Seitenhintergrund.' },
+              { value: '2a', title: '2A · Panorama', text: 'Dunkler, großzügiger Auftritt mit fotografischem Header.' },
+            ] as const).map((design) => (
+              <button
+                key={design.value}
+                type="button"
+                aria-pressed={themeLayout === design.value}
+                onClick={() => { setThemeLayout(design.value); setSuccess(false) }}
+                className={`rounded-2xl border-2 p-4 text-left transition-colors ${themeLayout === design.value ? 'border-forest bg-cream' : 'border-stone-200 hover:border-stone-300'}`}
+              >
+                <div className={`mb-4 h-32 overflow-hidden rounded-xl ${design.value === '2a' ? 'bg-[#17251f]' : 'bg-[#dfe8df]'}`}>
+                  <div className={`flex h-16 items-end p-3 ${design.value === '2a' ? 'bg-gradient-to-r from-black/80 to-stone-500' : 'bg-stone-500'}`}>
+                    <span className="font-serif text-lg text-white">{breeder.kennelName}</span>
+                  </div>
+                  <div className={`mx-auto flex h-20 w-[88%] gap-2 p-2 ${design.value === '2a' ? 'bg-[#24332c]' : '-mt-2 bg-white shadow-sm'}`}>
+                    <div className="flex-1 space-y-2 pt-2"><div className="h-2 w-2/3 rounded bg-stone-300" /><div className="h-2 w-full rounded bg-stone-200" /><div className="h-2 w-5/6 rounded bg-stone-200" /></div>
+                    <div className={`w-1/4 rounded-sm ${design.value === '2a' ? 'bg-[#3d5046]' : 'bg-forest'}`} />
+                  </div>
+                </div>
+                <span className="block text-sm font-bold text-stone-800">{design.title}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-stone-500">{design.text}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Farben - alle zusammen */}

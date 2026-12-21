@@ -43,6 +43,7 @@ const schema = z.object({
   themeAlign: z.enum(['left', 'center', 'right']).nullable().optional(),
   themeBgFixed: z.boolean().optional(),
   themeBgOverlay: z.string().nullable().optional(),
+  themeLayout: z.enum(['2d', '2a']).optional(),
 })
 
 export async function PATCH(req: NextRequest) {

@@ -6,6 +6,7 @@ import BreederPageHeader from '@/components/BreederPageHeader'
 import BreederPageContent from '@/components/BreederPageContent'
 import { getBreederBySlug, getBreederTabs } from '@/lib/breeder'
 import BreederContactSidebar from '@/components/BreederContactSidebar'
+import BreederHomeSections from '@/components/BreederHomeSections'
 import { renderRichText } from '@/lib/richtext'
 import ReviewSection from '@/components/ReviewSection'
 import NachrichtButton from '@/components/NachrichtButton'
@@ -99,6 +100,8 @@ export default async function ZuechterProfilPage({
               </p>
             </div>
           )}
+
+          <BreederHomeSections breederId={breeder.id} slug={params.slug} />
 
           {/* Übergabe-Infos */}
           {(breeder.handoverLocation || breeder.visitPossible || breeder.damVisitPossible) && (
