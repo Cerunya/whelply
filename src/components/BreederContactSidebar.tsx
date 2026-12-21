@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react'
 import NachrichtButton from './NachrichtButton'
+import { verbandHref } from '@/lib/verbaende'
 
 type BreederContactSidebarProps = {
   kennelName: string
@@ -116,7 +117,9 @@ export default function BreederContactSidebar({
         <div className="contact-meta">
           {shownVerbaende.length > 0 && (
             <div className="contact-clubs" aria-label="Zuchtvereine">
-              {shownVerbaende.map((club) => <p key={club}>{club}</p>)}
+              {shownVerbaende.map((club) => (
+                <p key={club}><a href={verbandHref(club)} className="transition-colors hover:text-[var(--contact-accent)] hover:underline">{club}</a></p>
+              ))}
             </div>
           )}
           {diditStatus === 'approved' && <a href="/badges#id-geprueft" className="contact-verification">✓ <span><b>Identität geprüft</b><small>Identitätsnachweis geprüft</small></span></a>}

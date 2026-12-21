@@ -1,5 +1,6 @@
 import BreederTabNav from './BreederTabNav'
 import type { BreederTabFlags } from '@/lib/breeder'
+import { verbandHref } from '@/lib/verbaende'
 
 type BreederHeaderData = {
   displayName: string | null
@@ -129,7 +130,12 @@ export default function BreederPageHeader({
 
           {breeder.themeLayout !== '2a' && (
             <div className={`flex flex-col gap-1 text-sm text-white/85 sm:flex-row sm:items-center sm:gap-3 ${align === 'center' ? 'sm:justify-center' : align === 'right' ? 'sm:justify-end' : ''}`}>
-              {associations.length > 0 && <span>{associations.join(' · ')}</span>}
+              {associations.map((association, index) => (
+                <span key={association}>
+                  {index > 0 && ' · '}
+                  <a href={verbandHref(association)} className="hover:underline">{association}</a>
+                </span>
+              ))}
               {associations.length > 0 && location && <span aria-hidden="true" className="hidden sm:inline">·</span>}
               {location && <span>{location}</span>}
             </div>

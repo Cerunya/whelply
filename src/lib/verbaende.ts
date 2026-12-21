@@ -33,3 +33,12 @@ export const VERBAENDE = [
   { value: 'VDH', label: 'VDH — Verband für das Deutsche Hundewesen' },
   { value: 'WUSV', label: 'WUSV — Weltunion der Vereine für Deutsche Schäferhunde' },
 ]
+
+export function verbandId(name: string) {
+  const known = VERBAENDE.find((verband) => name.trim().toLowerCase() === verband.value.toLowerCase())
+  return (known?.value || name.trim().toLowerCase()).replace(/[^a-z0-9öäüß-]+/gi, '-')
+}
+
+export function verbandHref(name: string) {
+  return `/zuchtverbaende#${encodeURIComponent(verbandId(name))}`
+}

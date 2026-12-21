@@ -10,6 +10,7 @@ import BreederHomeSections from '@/components/BreederHomeSections'
 import ReviewSection from '@/components/ReviewSection'
 import { auth } from '@/lib/auth'
 import { generateBreederMetadata } from '@/lib/breeder-metadata'
+import { verbandHref } from '@/lib/verbaende'
 
 function getBioExcerpt(bio: string, maxLength = 400) {
   const plainText = bio
@@ -100,7 +101,11 @@ export default async function ZuechterProfilPage({
                 <Link href={`/zuechter/${params.slug}/ueber-uns`}>Weiterlesen →</Link>
                 {breederDetails.length > 0 && (
                   <div className="breeder-about-2a-details">
-                    {breederDetails.map((detail) => <span key={detail}>{detail}</span>)}
+                    {breederDetails.map((detail) => (
+                      breeder.verband?.split('|').includes(detail)
+                        ? <Link key={detail} href={verbandHref(detail)}><span>{detail}</span></Link>
+                        : <span key={detail}>{detail}</span>
+                    ))}
                   </div>
                 )}
               </div>
