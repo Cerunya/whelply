@@ -104,7 +104,7 @@ export default function BreederPageHeader({
         {breeder.themeLayout === '2a' && (
           <div
             className="absolute inset-0 -z-10"
-            style={{ background: `linear-gradient(90deg, ${themeColor}e6 0%, ${themeColor}70 48%, transparent 82%), linear-gradient(0deg, ${themeColor}c9, transparent 60%)` }}
+            style={{ background: `linear-gradient(90deg, ${themeColor}80 0%, ${themeColor}26 48%, transparent 82%), linear-gradient(0deg, ${themeColor}59, transparent 60%)` }}
           />
         )}
         <div className={`relative mx-auto flex w-[80%] flex-col gap-4 px-0 pb-16 pt-12 ${alignClass}`}>

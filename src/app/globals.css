@@ -354,7 +354,7 @@ body {
 }
 
 /* 2A: dunkles Panorama-Theme in den individuell gewählten Backend-Farben. */
-body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 72%, #101312) !important; }
+body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav { border-radius: 0; box-shadow: none; }
 body:has(.breeder-header-2a) .breeder-content-panel {
   background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important;
