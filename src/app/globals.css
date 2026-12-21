@@ -355,7 +355,7 @@ body {
 
 /* 2A: dunkles Panorama-Theme in den individuell gewählten Backend-Farben. */
 body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important; }
-body:has(.breeder-header-2a) .breeder-nav-shell { width: 90%; }
+body:has(.breeder-header-2a) .breeder-nav-shell { width: 90%; margin-top: 0; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav { border-radius: 0; box-shadow: none; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav a { padding: 17px 22px; }
 body:has(.breeder-header-2a) .fixed > nav > div { width: 90%; padding-left: 0; padding-right: 0; }
@@ -392,7 +392,7 @@ body:has(.breeder-header-2a) .breeder-content-main .breeder-profile-story {
 body:has(.breeder-header-2a) .breeder-about-2a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
+  gap: 28px;
   margin-bottom: 64px;
   padding: 44px 0 52px;
   border-top: 1px solid color-mix(in srgb, var(--breeder-primary) 38%, #768078);
