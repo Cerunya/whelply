@@ -356,6 +356,19 @@ body {
 /* 2A: dunkles Panorama-Theme in den individuell gewählten Backend-Farben. */
 body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav { border-radius: 0; box-shadow: none; }
+body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel) {
+  position: relative;
+  isolation: isolate;
+}
+body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  background: color-mix(in srgb, var(--breeder-primary) 58%, #111614);
+}
 body:has(.breeder-header-2a) .breeder-content-panel {
   background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important;
   border-radius: 0;
