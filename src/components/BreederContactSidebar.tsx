@@ -65,7 +65,7 @@ export default function BreederContactSidebar({
   } as CSSProperties
 
   return (
-    <aside className="breeder-contact-v3 sticky top-24" style={contactStyle}>
+    <aside className="breeder-contact-v3" style={contactStyle}>
       <p className="contact-kicker">Direkter Draht</p>
       <h2 className="contact-name">{shownName}</h2>
       <p className="contact-intro">Persönlicher Kontakt zu unserer Zucht.</p>

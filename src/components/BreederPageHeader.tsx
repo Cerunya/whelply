@@ -42,7 +42,6 @@ export default function BreederPageHeader({
   const navColor = breeder.themeNavColor || themeColor
   const font = breeder.themeFont || null
   const align = (breeder.themeAlign as 'left' | 'center' | 'right' | null) || 'left'
-  const isVerified = breeder.verificationLevel === 'doc_verified' || breeder.diditStatus === 'approved'
 
   const alignClass = align === 'center' ? 'text-center items-center' : align === 'right' ? 'text-right items-end' : 'text-left items-start'
   const breedNames = (breeder.dogs ?? []).map((d) => d.breed.nameDe)
@@ -120,14 +119,6 @@ export default function BreederPageHeader({
           </div>
         </div>
 
-        {isVerified && (
-          <a
-            href={breeder.verificationLevel === 'doc_verified' ? '/badges#zucht-verifiziert' : '/badges#id-geprueft'}
-            className="absolute bottom-20 right-5 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/25 sm:right-8 sm:text-[11px]"
-          >
-            ✓ {breeder.verificationLevel === 'doc_verified' ? 'Zucht und Identität geprüft' : 'Identität geprüft'}
-          </a>
-        )}
       </section>
 
       <BreederTabNav

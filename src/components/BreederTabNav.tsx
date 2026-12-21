@@ -70,7 +70,7 @@ export default function BreederTabNav({
   return (
     <>
       <div ref={sentinelRef} className="h-0 w-full" />
-      <div className="relative z-30 mx-auto -mt-12 w-[80%] px-4">
+      <div className="relative z-30 mx-auto -mt-12 w-[80%]">
         {renderNav()}
       </div>
       {isSticky && (
