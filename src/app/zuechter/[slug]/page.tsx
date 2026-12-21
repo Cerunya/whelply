@@ -7,13 +7,23 @@ import BreederPageContent from '@/components/BreederPageContent'
 import { getBreederBySlug, getBreederTabs } from '@/lib/breeder'
 import BreederContactSidebar from '@/components/BreederContactSidebar'
 import BreederHomeSections from '@/components/BreederHomeSections'
-import { renderRichText } from '@/lib/richtext'
 import ReviewSection from '@/components/ReviewSection'
-import NachrichtButton from '@/components/NachrichtButton'
 import { auth } from '@/lib/auth'
-
-
 import { generateBreederMetadata } from '@/lib/breeder-metadata'
+
+function getBioExcerpt(bio: string, maxLength = 400) {
+  const plainText = bio
+    .replace(/@youtube\[[a-zA-Z0-9_-]{11}\]/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, ' ')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  if (plainText.length <= maxLength) return plainText
+  const shortened = plainText.slice(0, maxLength + 1)
+  return `${shortened.slice(0, shortened.lastIndexOf(' ')).trimEnd()} …`
+}
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   return generateBreederMetadata(params.slug)
@@ -73,23 +83,19 @@ export default async function ZuechterProfilPage({
             isOwnProfile={isOwnProfile}
           />
         }>
-          {/* Bio */}
+          {/* Kurzer Bio-Einstieg; der vollständige redaktionelle Inhalt liegt auf der eigenen Unterseite. */}
           {breeder.bio && (
             <div className="breeder-profile-story bg-white rounded-2xl border border-cream-deep p-7 mb-6">
               <h2 className="breeder-profile-heading font-serif text-4xl font-medium tracking-[-0.03em] text-stone-900">Über uns</h2>
               <div className="breeder-profile-copy text-stone-600">
-                {renderRichText(breeder.bio)}
-              </div>
-              {breeder.website && (
-                <a
-                  href={breeder.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block mt-4 text-sm text-forest font-semibold hover:underline"
+                <p>{getBioExcerpt(breeder.bio)}</p>
+                <Link
+                  href={`/zuechter/${params.slug}/ueber-uns`}
+                  className="mt-5 inline-block text-sm font-semibold text-forest hover:underline"
                 >
-                  Webseite besuchen →
-                </a>
-              )}
+                  Weiterlesen →
+                </Link>
+              </div>
             </div>
           )}
 

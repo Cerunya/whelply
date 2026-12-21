@@ -22,7 +22,7 @@ type BreederHeaderData = {
   dogs?: { breed: { nameDe: string } }[]
 }
 
-type TabId = 'profil' | 'zuchthunde' | 'wuerfe' | 'hunde' | 'aktuelles' | 'galerie' | 'kontakt'
+type TabId = 'profil' | 'ueber-uns' | 'zuchthunde' | 'wuerfe' | 'hunde' | 'aktuelles' | 'galerie' | 'kontakt'
 
 export default function BreederPageHeader({
   breeder,
@@ -52,6 +52,7 @@ export default function BreederPageHeader({
 
   const navItems = [
     { id: 'profil', label: 'Profil', href: `/zuechter/${slug}`, show: true },
+    { id: 'ueber-uns', label: 'Über uns', href: `/zuechter/${slug}/ueber-uns`, show: true },
     { id: 'wuerfe', label: 'Würfe & Planung', href: `/zuechter/${slug}/wuerfe`, show: tabs.wuerfe },
     { id: 'hunde', label: 'Hunde zu vergeben', href: `/zuechter/${slug}/hunde`, show: tabs.erwachseneHunde },
     { id: 'zuchthunde', label: 'Unsere Hunde', href: `/zuechter/${slug}/zuchthunde`, show: tabs.zuchthunde },
@@ -62,6 +63,7 @@ export default function BreederPageHeader({
 
   return (
     <>
+      <style>{`body:has(.breeder-header-2a) { --breeder-primary: ${themeColor}; --breeder-accent: ${accentColor}; }`}</style>
       {font && (
         <link
           rel="stylesheet"
@@ -85,16 +87,25 @@ export default function BreederPageHeader({
           />
         </>
       ) : (
-        <div className="fixed inset-0 -z-10" style={{ backgroundColor: breeder.themeLayout === '2a' ? '#17251f' : breeder.themeBgColor || '#FAF8F4' }} />
+        <div
+          className="fixed inset-0 -z-10"
+          style={{ background: breeder.themeLayout === '2a' ? `color-mix(in srgb, ${themeColor} 72%, #101312)` : breeder.themeBgColor || '#FAF8F4' }}
+        />
       )}
 
       {/* 2D nutzt den freien Seitenhintergrund, 2A eine dunkle Panorama-Bühne. */}
       <section className={`breeder-page-header relative isolate flex overflow-hidden ${breeder.themeLayout === '2a' ? 'breeder-header-2a h-[520px] items-end sm:h-[580px] md:h-[620px]' : 'h-[500px] items-center sm:h-[540px] md:h-[570px]'}`}>
         {!backgroundImage && (
-          <div className="absolute inset-0 -z-20" style={{ background: `linear-gradient(135deg, ${themeColor}, #17231d)` }} />
+          <div
+            className="absolute inset-0 -z-20"
+            style={{ background: `linear-gradient(135deg, ${themeColor}, color-mix(in srgb, ${themeColor} 58%, #101312))` }}
+          />
         )}
         {breeder.themeLayout === '2a' && (
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,23,19,.86)_0%,rgba(12,23,19,.42)_48%,transparent_82%),linear-gradient(0deg,rgba(12,23,19,.78),transparent_60%)]" />
+          <div
+            className="absolute inset-0 -z-10"
+            style={{ background: `linear-gradient(90deg, ${themeColor}e6 0%, ${themeColor}70 48%, transparent 82%), linear-gradient(0deg, ${themeColor}c9, transparent 60%)` }}
+          />
         )}
         <div className={`relative mx-auto flex w-[80%] flex-col gap-4 px-0 pb-16 pt-12 ${alignClass}`}>
           {uniqueBreeds.length > 0 && (

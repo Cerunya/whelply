@@ -353,37 +353,40 @@ body {
   color: #57534e;
 }
 
-/* 2A: dunkles Panorama-Theme, ebenfalls auf allen Unterseiten. */
-body:has(.breeder-header-2a) { background: #17251f !important; }
+/* 2A: dunkles Panorama-Theme in den individuell gewählten Backend-Farben. */
+body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 72%, #101312) !important; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav { border-radius: 0; box-shadow: none; }
 body:has(.breeder-header-2a) .breeder-content-panel {
-  background: rgba(27, 41, 35, .97) !important;
+  background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important;
   border-radius: 0;
   box-shadow: none;
-  color: #e9e6dc;
+  color: #f1eee7;
   backdrop-filter: none;
 }
 body:has(.breeder-header-2a) .breeder-content-main .bg-white {
-  background: #24352d !important;
-  border-color: #3a4a42 !important;
+  background: color-mix(in srgb, var(--breeder-primary) 42%, #18201c) !important;
+  border-color: color-mix(in srgb, var(--breeder-primary) 38%, #768078) !important;
 }
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-900,
 body:has(.breeder-header-2a) .breeder-content-main h1,
 body:has(.breeder-header-2a) .breeder-content-main h2,
-body:has(.breeder-header-2a) .breeder-content-main h3 { color: #f2eee4 !important; }
+body:has(.breeder-header-2a) .breeder-content-main h3 { color: #f7f3eb !important; }
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-600,
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-500,
-body:has(.breeder-header-2a) .breeder-content-main .text-stone-400 { color: #b8c0b8 !important; }
+body:has(.breeder-header-2a) .breeder-content-main .text-stone-400 { color: #c8cbc4 !important; }
 body:has(.breeder-header-2a) .breeder-profile-heading,
 body:has(.breeder-header-2a) .breeder-home-news,
 body:has(.breeder-header-2a) .breeder-content-main > .rounded-2xl.bg-white.mb-6,
-body:has(.breeder-header-2a) .breeder-content-main > .rounded-3xl.bg-white.mb-6 { border-color: #3a4a42; }
-body:has(.breeder-header-2a) .breeder-home-litter { background: #24352d; }
-body:has(.breeder-header-2a) .breeder-home-kicker { color: #d8b477; }
+body:has(.breeder-header-2a) .breeder-content-main > .rounded-3xl.bg-white.mb-6 { border-color: color-mix(in srgb, var(--breeder-primary) 38%, #768078); }
+body:has(.breeder-header-2a) .breeder-home-litter { background: color-mix(in srgb, var(--breeder-primary) 42%, #18201c); }
+body:has(.breeder-header-2a) .breeder-home-kicker,
+body:has(.breeder-header-2a) .breeder-profile-story a,
+body:has(.breeder-header-2a) .breeder-home-litter a,
+body:has(.breeder-header-2a) .breeder-home-section-heading > a { color: var(--breeder-accent); }
 body:has(.breeder-header-2a) .breeder-home-dog-card > p,
 body:has(.breeder-header-2a) .breeder-home-news-list p,
-body:has(.breeder-header-2a) .breeder-home-news-list time { color: #b8c0b8; }
-body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: #2d4036; color: #d8b477; }
+body:has(.breeder-header-2a) .breeder-home-news-list time { color: #c8cbc4; }
+body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-mix(in srgb, var(--breeder-primary) 48%, #202824); color: var(--breeder-accent); }
 
 @media (max-width: 767px) {
   .breeder-home-litter { grid-template-columns: 1fr; }
