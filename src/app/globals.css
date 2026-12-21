@@ -359,6 +359,7 @@ body:has(.breeder-header-2a) .breeder-nav-shell > nav { border-radius: 0; box-sh
 body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel) {
   position: relative;
   isolation: isolate;
+  width: 90%;
 }
 body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel)::before {
   content: '';
@@ -379,6 +380,11 @@ body:has(.breeder-header-2a) .breeder-content-panel {
 body:has(.breeder-header-2a) .breeder-content-main .bg-white {
   background: color-mix(in srgb, var(--breeder-primary) 42%, #18201c) !important;
   border-color: color-mix(in srgb, var(--breeder-primary) 38%, #768078) !important;
+}
+body:has(.breeder-header-2a) .breeder-content-main .breeder-profile-story {
+  padding: 36px;
+  background: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--breeder-primary) 38%, #768078) !important;
 }
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-900,
 body:has(.breeder-header-2a) .breeder-content-main h1,
