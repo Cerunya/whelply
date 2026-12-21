@@ -144,6 +144,7 @@ export default function BreederPageHeader({
         themeColor={themeColor}
         navColor={navColor}
         accentColor={accentColor}
+        themeLayout={breeder.themeLayout}
       />
     </>
   )

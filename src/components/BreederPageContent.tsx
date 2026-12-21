@@ -5,18 +5,20 @@ export default function BreederPageContent({
   wide = false,
   bgColor,
   sidebar,
+  themeLayout,
 }: {
   children: React.ReactNode
   wide?: boolean
   bgColor?: string | null
   sidebar?: React.ReactNode
+  themeLayout?: string
 }) {
   const panelStyle = bgColor
     ? { backgroundColor: bgColor + 'F2' }
     : { backgroundColor: 'rgba(255,255,255,0.94)' }
 
   return (
-    <div className="mx-auto w-[80%] pb-10 md:pb-16">
+    <div className="mx-auto pb-10 md:pb-16" style={{ width: themeLayout === '2a' ? '90%' : '80%' }}>
       <div
         className="breeder-content-panel rounded-b-2xl shadow-[0_20px_55px_rgba(31,45,36,0.10)] backdrop-blur-sm"
         style={panelStyle}

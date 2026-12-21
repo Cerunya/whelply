@@ -58,7 +58,7 @@ export default async function ZuechterProfilPage({
       <main className="min-h-screen relative">
         <BreederPageHeader breeder={breeder} slug={params.slug} tabs={tabs} active="profil" />
 
-        <BreederPageContent bgColor={breeder.themeBgColor} sidebar={
+        <BreederPageContent bgColor={breeder.themeBgColor} themeLayout={breeder.themeLayout} sidebar={
           <BreederContactSidebar
             kennelName={breeder.kennelName}
             displayName={breeder.displayName}

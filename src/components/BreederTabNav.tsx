@@ -11,12 +11,14 @@ export default function BreederTabNav({
   themeColor,
   navColor,
   accentColor,
+  themeLayout,
 }: {
   navItems: NavItem[]
   active: string
   themeColor: string | null
   navColor: string | null
   accentColor: string | null
+  themeLayout: string
 }) {
   const [isSticky, setIsSticky] = useState(false)
   const sentinelRef = useRef<HTMLDivElement>(null)
@@ -70,7 +72,10 @@ export default function BreederTabNav({
   return (
     <>
       <div ref={sentinelRef} className="h-0 w-full" />
-      <div className="breeder-nav-shell relative z-30 mx-auto -mt-12 w-[80%]">
+      <div
+        className="breeder-nav-shell relative z-30 mx-auto"
+        style={{ width: themeLayout === '2a' ? '90%' : '80%', marginTop: themeLayout === '2a' ? 0 : '-3rem' }}
+      >
         {renderNav()}
       </div>
       {isSticky && (
