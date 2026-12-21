@@ -355,7 +355,8 @@ body {
 
 /* 2A: dunkles Panorama-Theme in den individuell gewählten Backend-Farben. */
 body:has(.breeder-header-2a) { background: color-mix(in srgb, var(--breeder-primary) 58%, #111614) !important; }
-body:has(.breeder-header-2a) .breeder-nav-shell { width: 90%; margin-top: 0; isolation: isolate; }
+body:has(.breeder-header-2a) { --breeder-content-width: 90%; }
+body:has(.breeder-header-2a) .breeder-nav-shell { width: var(--breeder-content-width); max-width: none; margin-top: 0; isolation: isolate; box-sizing: border-box; }
 body:has(.breeder-header-2a) .breeder-nav-shell::before {
   content: '';
   position: absolute;
@@ -371,7 +372,12 @@ body:has(.breeder-header-2a) .fixed > nav > div { width: 90%; padding-left: 0; p
 body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel) {
   position: relative;
   isolation: isolate;
-  width: 90%;
+  width: var(--breeder-content-width);
+  max-width: none;
+  box-sizing: border-box;
+}
+body:has(.breeder-header-2a) .breeder-content-panel > .flex {
+  column-gap: 64px;
 }
 body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel)::before {
   content: '';
@@ -389,6 +395,8 @@ body:has(.breeder-header-2a) .breeder-content-panel {
   color: #f1eee7;
   backdrop-filter: none;
 }
+.contact-visit { display: none; }
+body:has(.breeder-header-2a) .contact-visit { display: flex; }
 body:has(.breeder-header-2a) .breeder-content-main .bg-white {
   background: color-mix(in srgb, var(--breeder-primary) 42%, #18201c) !important;
   border-color: color-mix(in srgb, var(--breeder-primary) 38%, #768078) !important;

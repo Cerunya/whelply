@@ -85,6 +85,7 @@ export default async function ZuechterProfilPage({
             breederId={breeder.id}
             isLoggedIn={isLoggedIn}
             isOwnProfile={isOwnProfile}
+            visitPossible={breeder.visitPossible}
           />
         }>
           {/* Kurzer Bio-Einstieg; der vollständige redaktionelle Inhalt liegt auf der eigenen Unterseite. */}

@@ -127,11 +127,13 @@ export default function BreederPageHeader({
             </h1>
           )}
 
-          <div className={`flex flex-col gap-1 text-sm text-white/85 sm:flex-row sm:items-center sm:gap-3 ${align === 'center' ? 'sm:justify-center' : align === 'right' ? 'sm:justify-end' : ''}`}>
-            {associations.length > 0 && <span>{associations.join(' · ')}</span>}
-            {associations.length > 0 && location && <span aria-hidden="true" className="hidden sm:inline">·</span>}
-            {location && <span>{location}</span>}
-          </div>
+          {breeder.themeLayout !== '2a' && (
+            <div className={`flex flex-col gap-1 text-sm text-white/85 sm:flex-row sm:items-center sm:gap-3 ${align === 'center' ? 'sm:justify-center' : align === 'right' ? 'sm:justify-end' : ''}`}>
+              {associations.length > 0 && <span>{associations.join(' · ')}</span>}
+              {associations.length > 0 && location && <span aria-hidden="true" className="hidden sm:inline">·</span>}
+              {location && <span>{location}</span>}
+            </div>
+          )}
         </div>
 
       </section>

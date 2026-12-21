@@ -30,6 +30,7 @@ type BreederContactSidebarProps = {
   breederId?: string
   isLoggedIn?: boolean
   isOwnProfile?: boolean
+  visitPossible?: boolean
 }
 
 function readableText(color: string) {
@@ -47,7 +48,7 @@ export default function BreederContactSidebar({
   socialInstagram, socialFacebook, socialTiktok, socialYoutube,
   verband, verbaende = [], verificationLevel, diditStatus,
   themeColor, themeAccentColor,
-  breederId, isLoggedIn = false, isOwnProfile = false,
+  breederId, isLoggedIn = false, isOwnProfile = false, visitPossible = false,
 }: BreederContactSidebarProps) {
   const shownName = displayName || kennelName
   const shownVerbaende = verbaende.length > 0 ? verbaende : (verband ? verband.split('|').filter(Boolean) : [])
@@ -89,6 +90,12 @@ export default function BreederContactSidebar({
             <svg className="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" /></svg>
             <span className="contact-url">{website.replace(/^https?:\/\//, '')}</span>
           </a>
+        )}
+        {visitPossible && (
+          <div className="contact-row contact-visit">
+            <svg className="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3M3 11h18M5 5h14a2 2 0 012 2v14H3V7a2 2 0 012-2z" /></svg>
+            <span>Besuch nach Absprache möglich</span>
+          </div>
         )}
       </div>
 
