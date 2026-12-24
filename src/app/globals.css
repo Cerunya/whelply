@@ -444,16 +444,20 @@ body:has(.breeder-header-2a) .breeder-about-2a {
 .breeder-about-2a-details {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   margin-top: 28px;
 }
-.breeder-about-2a-details span {
+.breeder-about-2a-detail {
+  display: inline-flex;
+  align-items: center;
   max-width: 100%;
   padding: 10px 15px;
   border: 1px solid color-mix(in srgb, var(--breeder-primary) 38%, #768078);
   border-radius: 999px;
   color: #e5e5de;
   font-size: 12px;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-900,

@@ -103,8 +103,8 @@ export default async function ZuechterProfilPage({
                   <div className="breeder-about-2a-details">
                     {breederDetails.map((detail) => (
                       breeder.verband?.split('|').includes(detail)
-                        ? <Link key={detail} href={verbandHref(detail)}><span>{detail}</span></Link>
-                        : <span key={detail}>{detail}</span>
+                        ? <Link key={detail} href={verbandHref(detail)} className="breeder-about-2a-detail">{detail}</Link>
+                        : <span key={detail} className="breeder-about-2a-detail">{detail}</span>
                     ))}
                   </div>
                 )}
