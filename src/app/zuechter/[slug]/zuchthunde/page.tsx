@@ -62,7 +62,7 @@ export default async function ZuechterZuchthundePage({ params }: { params: { slu
           </div>
         )}
 
-        <BreederPageContent bgColor={breeder.themeBgColor} sidebar={
+        <BreederPageContent bgColor={breeder.themeBgColor} themeLayout={breeder.themeLayout} sidebar={
           <BreederContactSidebar
             kennelName={breeder.kennelName} displayName={breeder.displayName} slug={params.slug}
             city={breeder.city} state={breeder.state} street={breeder.street} zip={breeder.zip}

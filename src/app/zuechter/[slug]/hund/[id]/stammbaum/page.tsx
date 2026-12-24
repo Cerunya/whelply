@@ -90,34 +90,34 @@ export default async function ZuechterHundStammbaumPage({ params }: { params: { 
 
   function GrandCard({ dog: d, role, color }: { dog: SimpleDog; role: string; color: 'pink' | 'blue' }) {
     if (!d) return (
-      <div className="bg-cream rounded-xl border border-cream-deep p-3 text-center w-full">
-        <p className={`text-[10px] font-semibold mb-1 ${color === 'pink' ? 'text-pink-300' : 'text-blue-300'}`}>{role}</p>
+      <div className="bg-cream rounded-xl border border-cream-deep p-2 sm:p-3 text-center w-full min-w-0">
+        <p className={`text-[9px] sm:text-[10px] leading-tight [overflow-wrap:anywhere] font-semibold mb-1 ${color === 'pink' ? 'text-pink-300' : 'text-blue-300'}`}>{role}</p>
         <p className="text-xs text-stone-300">—</p>
       </div>
     )
     return (
       <Link href={getDogLink(d, currentBreederId)}
-        className={`bg-white rounded-xl border-2 p-3 block text-center hover:shadow transition-all w-full ${
+        className={`bg-white rounded-xl border-2 p-2 sm:p-3 block text-center hover:shadow transition-all w-full min-w-0 ${
           color === 'pink' ? 'border-pink-100 hover:border-pink-300' : 'border-blue-100 hover:border-blue-300'
         }`}>
-        <p className={`text-[10px] font-semibold mb-1 ${color === 'pink' ? 'text-pink-400' : 'text-blue-400'}`}>{role}</p>
-        <p className="text-xs font-semibold text-stone-800 line-clamp-2">{d.name}</p>
+        <p className={`text-[9px] sm:text-[10px] leading-tight [overflow-wrap:anywhere] font-semibold mb-1 ${color === 'pink' ? 'text-pink-400' : 'text-blue-400'}`}>{role}</p>
+        <p className="text-xs font-semibold text-stone-800 line-clamp-2 [overflow-wrap:anywhere]">{d.name}</p>
       </Link>
     )
   }
 
   function GreatCard({ dog: d, role }: { dog: SimpleDog; role: string }) {
     if (!d) return (
-      <div className="bg-cream rounded-lg border border-cream-deep p-2 text-center w-full">
-        <p className="text-[10px] text-stone-300 leading-tight">{role}</p>
+      <div className="bg-cream rounded-lg border border-cream-deep p-2 text-center w-full min-w-0">
+        <p className="text-[9px] sm:text-[10px] text-stone-300 leading-tight [overflow-wrap:anywhere]">{role}</p>
         <p className="text-xs text-stone-200 mt-0.5">—</p>
       </div>
     )
     return (
       <Link href={getDogLink(d, currentBreederId)}
-        className="bg-white rounded-lg border border-stone-200 hover:border-stone-400 p-2 block text-center transition-colors w-full">
-        <p className="text-[10px] text-stone-400 leading-tight">{role}</p>
-        <p className="text-xs font-medium text-stone-700 line-clamp-2 leading-tight mt-0.5">{d.name}</p>
+        className="bg-white rounded-lg border border-stone-200 hover:border-stone-400 p-2 block text-center transition-colors w-full min-w-0">
+        <p className="text-[9px] sm:text-[10px] text-stone-400 leading-tight [overflow-wrap:anywhere]">{role}</p>
+        <p className="text-xs font-medium text-stone-700 line-clamp-2 leading-tight mt-0.5 [overflow-wrap:anywhere]">{d.name}</p>
       </Link>
     )
   }
@@ -133,7 +133,7 @@ export default async function ZuechterHundStammbaumPage({ params }: { params: { 
       <BreederNavbar />
       <main className="min-h-screen relative">
         <BreederPageHeader breeder={breeder} slug={params.slug} tabs={tabs} active="zuchthunde" />
-        <BreederPageContent bgColor={breeder.themeBgColor}>
+        <BreederPageContent bgColor={breeder.themeBgColor} themeLayout={breeder.themeLayout}>
 
           <div className="mb-6">
             <Link href={`/hund/${dog.slug || dog.id}`} className="text-sm text-forest font-semibold hover:underline">
@@ -164,13 +164,13 @@ export default async function ZuechterHundStammbaumPage({ params }: { params: { 
 
           {/* Generation 1: Eltern */}
           <div className="grid grid-cols-2 gap-4 mb-0">
-            <div className="flex flex-col items-center">
+            <div className="flex min-w-0 flex-col items-center">
               <Connector />
               {dam
                 ? <ParentCard dog={dam} role="Mutter" color="pink" />
                 : <div className="bg-cream rounded-2xl border border-cream-deep p-4 w-full text-center text-stone-400 text-sm">Mutter nicht eingetragen</div>}
             </div>
-            <div className="flex flex-col items-center">
+            <div className="flex min-w-0 flex-col items-center">
               <Connector />
               {sire
                 ? <ParentCard dog={sire} role="Vater" color="blue" />
@@ -188,10 +188,10 @@ export default async function ZuechterHundStammbaumPage({ params }: { params: { 
                 <Connector horizontal /><Connector horizontal />
               </div>
               <div className="grid grid-cols-4 gap-2">
-                <div className="flex flex-col items-center"><Connector /><GrandCard dog={dam?.parentSire ?? null} role="Großvater (m)" color="blue" /></div>
-                <div className="flex flex-col items-center"><Connector /><GrandCard dog={dam?.parentDam ?? null} role="Großmutter (m)" color="pink" /></div>
-                <div className="flex flex-col items-center"><Connector /><GrandCard dog={sire?.parentSire ?? null} role="Großvater (v)" color="blue" /></div>
-                <div className="flex flex-col items-center"><Connector /><GrandCard dog={sire?.parentDam ?? null} role="Großmutter (v)" color="pink" /></div>
+                <div className="flex min-w-0 flex-col items-center"><Connector /><GrandCard dog={dam?.parentSire ?? null} role="Großvater (m)" color="blue" /></div>
+                <div className="flex min-w-0 flex-col items-center"><Connector /><GrandCard dog={dam?.parentDam ?? null} role="Großmutter (m)" color="pink" /></div>
+                <div className="flex min-w-0 flex-col items-center"><Connector /><GrandCard dog={sire?.parentSire ?? null} role="Großvater (v)" color="blue" /></div>
+                <div className="flex min-w-0 flex-col items-center"><Connector /><GrandCard dog={sire?.parentDam ?? null} role="Großmutter (v)" color="pink" /></div>
               </div>
 
               <div className="grid grid-cols-4 gap-2">
@@ -211,7 +211,7 @@ export default async function ZuechterHundStammbaumPage({ params }: { params: { 
                   [(sire?.parentDam as any)?.parentSire, 'Urgroßvater'],
                   [(sire?.parentDam as any)?.parentDam, 'Urgroßmutter'],
                 ] as [SimpleDog, string][]).map(([d, role], i) => (
-                  <div key={i} className="flex flex-col items-center">
+                  <div key={i} className="flex min-w-0 flex-col items-center">
                     <div className="w-0.5 h-4 bg-stone-200" />
                     <GreatCard dog={d} role={role} />
                   </div>

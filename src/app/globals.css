@@ -467,6 +467,9 @@ body:has(.breeder-header-2a) .breeder-content-main h3 { color: #f7f3eb !importan
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-600,
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-500,
 body:has(.breeder-header-2a) .breeder-content-main .text-stone-400 { color: #c8cbc4 !important; }
+body:has(.breeder-header-2a) .breeder-content-main .bg-cream,
+body:has(.breeder-header-2a) .breeder-content-main .bg-cream p,
+body:has(.breeder-header-2a) .breeder-content-main .bg-cream span { color: #26372e !important; }
 body:has(.breeder-header-2a) .breeder-profile-heading,
 body:has(.breeder-header-2a) .breeder-home-news,
 body:has(.breeder-header-2a) .breeder-content-main > .rounded-2xl.bg-white.mb-6,

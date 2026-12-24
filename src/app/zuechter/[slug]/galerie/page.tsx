@@ -39,7 +39,7 @@ export default async function GaleriePage({
       <main className="min-h-screen relative">
         <BreederPageHeader breeder={breeder} slug={params.slug} tabs={tabs} active="galerie" />
 
-        <BreederPageContent bgColor={breeder.themeBgColor} sidebar={
+        <BreederPageContent bgColor={breeder.themeBgColor} themeLayout={breeder.themeLayout} sidebar={
           <BreederContactSidebar
             kennelName={breeder.kennelName}
             displayName={breeder.displayName}

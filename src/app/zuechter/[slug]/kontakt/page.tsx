@@ -30,7 +30,7 @@ export default async function KontaktPage({ params }: { params: { slug: string }
       <BreederNavbar />
       <BreederPageHeader breeder={breeder} slug={params.slug} tabs={tabs} active="kontakt" />
       <main>
-        <BreederPageContent bgColor={breeder.themeBgColor} sidebar={
+        <BreederPageContent bgColor={breeder.themeBgColor} themeLayout={breeder.themeLayout} sidebar={
           <BreederContactSidebar
             kennelName={breeder.kennelName}
             displayName={breeder.displayName}
