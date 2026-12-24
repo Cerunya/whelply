@@ -368,7 +368,7 @@ body:has(.breeder-header-2a) .breeder-nav-shell::before {
 }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav { margin-right: 42px; margin-left: 42px; border-radius: 0; box-shadow: none; }
 body:has(.breeder-header-2a) .breeder-nav-shell > nav a { padding: 17px 22px; }
-body:has(.breeder-header-2a) .fixed > nav > div { width: 90%; padding-left: 0; padding-right: 0; }
+body:has(.breeder-header-2a) .fixed > nav > div { width: calc(var(--breeder-content-width) - 84px); padding-left: 0; padding-right: 0; }
 body:has(.breeder-header-2a) main > div:has(> .breeder-content-panel) {
   position: relative;
   isolation: isolate;
@@ -483,6 +483,7 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
 
 @media (max-width: 767px) {
   body:has(.breeder-header-2a) .breeder-nav-shell > nav { margin-right: 32px; margin-left: 32px; }
+  body:has(.breeder-header-2a) .fixed > nav > div { width: calc(var(--breeder-content-width) - 64px); }
   body:has(.breeder-header-2a) .breeder-about-2a { grid-template-columns: 1fr; gap: 28px; padding: 32px 0 40px; }
   .breeder-about-2a-heading h2 { font-size: 34px; }
   body:has(.breeder-header-2a) .breeder-nav-shell > nav a { padding: 15px 18px; }
@@ -498,6 +499,8 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
 
 @media (max-width: 639px) {
   body:has(.breeder-header-2a) .breeder-nav-shell > nav { margin-right: 24px; margin-left: 24px; }
+  body:has(.breeder-header-2a) .fixed > nav > div { width: calc(var(--breeder-content-width) - 48px); }
+  body:has(.breeder-header-2a) .breeder-home-dog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
 }
 
 @media (max-width: 479px) {
