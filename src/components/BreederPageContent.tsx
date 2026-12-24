@@ -25,7 +25,7 @@ export default function BreederPageContent({
       >
         {sidebar ? (
           <div className="flex flex-col items-start gap-10 p-6 sm:p-8 md:p-[42px] lg:flex-row">
-            <div className="breeder-content-main min-w-0 flex-1">{children}</div>
+            <div className="breeder-content-main min-w-0 w-full flex-1 lg:w-auto">{children}</div>
             <div className="w-full flex-shrink-0 lg:sticky lg:top-[104px] lg:w-[300px]">{sidebar}</div>
           </div>
         ) : (

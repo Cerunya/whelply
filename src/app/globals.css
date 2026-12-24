@@ -503,7 +503,7 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
 @media (max-width: 639px) {
   body:has(.breeder-header-2a) .breeder-nav-shell > nav { margin-right: 24px; margin-left: 24px; }
   body:has(.breeder-header-2a) .fixed > nav > div { width: calc(var(--breeder-content-width) - 48px); }
-  body:has(.breeder-header-2a) .breeder-home-dog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .breeder-home-dog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
 }
 
 @media (max-width: 479px) {

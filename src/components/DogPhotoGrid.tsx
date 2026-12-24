@@ -35,17 +35,17 @@ export default function DogPhotoGrid({ media, dogName }: { media: DogMedia[]; do
   }
 
   return (
-    <>
+    <div className="min-w-0 w-full">
       {/* Grid oder Einzelbild */}
       {hasGrid ? (
         <div
-          className="rounded-2xl overflow-hidden mb-4 cursor-pointer"
+          className="rounded-2xl overflow-hidden mb-4 cursor-pointer min-w-0 w-full"
           style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gridTemplateRows: '1fr 1fr', gap: '3px', height: '480px' }}
         >
           <GridCell img={grid_tl} onClick={openLightbox} />
           <div
             style={{ gridColumn: '2', gridRow: '1 / 3' }}
-            className="overflow-hidden bg-cream-dark relative"
+            className="overflow-hidden bg-cream-dark relative min-w-0"
             onClick={() => primary && openLightbox(primary.url)}
           >
             {primary && <img src={primary.url} alt={dogName} className="w-full h-full object-cover" />}
@@ -61,7 +61,7 @@ export default function DogPhotoGrid({ media, dogName }: { media: DogMedia[]; do
         </div>
       ) : (
         <div
-          className="rounded-2xl overflow-hidden mb-4 bg-cream-dark cursor-pointer relative"
+          className="rounded-2xl overflow-hidden mb-4 bg-cream-dark cursor-pointer relative min-w-0 w-full"
           style={{ height: '400px' }}
           onClick={() => primary && openLightbox(primary.url)}
         >
@@ -76,7 +76,7 @@ export default function DogPhotoGrid({ media, dogName }: { media: DogMedia[]; do
 
       {/* Galerie-Thumbnails (nur ohne Position) */}
       {galleryOnly.length > 0 && (
-        <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+        <div className="flex gap-2 mb-8 overflow-x-auto pb-2 min-w-0 w-full">
           {galleryOnly.map((img) => (
             <img
               key={img.id}
@@ -130,13 +130,13 @@ export default function DogPhotoGrid({ media, dogName }: { media: DogMedia[]; do
         </div>,
         document.body
       )}
-    </>
+    </div>
   )
 }
 
 function GridCell({ img, onClick }: { img?: DogMedia; onClick: (url: string) => void }) {
   return (
-    <div className="overflow-hidden bg-cream-dark" onClick={() => img && onClick(img.url)}>
+    <div className="overflow-hidden bg-cream-dark min-w-0" onClick={() => img && onClick(img.url)}>
       {img ? <img src={img.url} alt="" className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform" /> : null}
     </div>
   )
