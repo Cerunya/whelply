@@ -12,10 +12,27 @@ class EmailNotVerifiedError extends CredentialsSignin {
   code = 'email_not_verified'
 }
 
+const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN?.replace(/^\.+/, '')
+const useSecureCookies = process.env.NODE_ENV === 'production'
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: 'jwt' },
   trustHost: true,
+  // Züchter-Kurz-URLs laufen auf eigenen Subdomains. Ohne Domain-Angabe ist das
+  // Session-Cookie hostgebunden und die Anmeldung dort nicht verfügbar.
+  cookies: baseDomain ? {
+    sessionToken: {
+      name: `${useSecureCookies ? '__Secure-' : ''}authjs.session-token`,
+      options: {
+        domain: `.${baseDomain}`,
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: useSecureCookies,
+      },
+    },
+  } : undefined,
   pages: {
     signIn: '/login',
   },
