@@ -8,6 +8,7 @@ import BreederPageContent from '@/components/BreederPageContent'
 import { getBreederBySlug, getBreederTabs } from '@/lib/breeder'
 import { getDogLink } from '@/lib/subdomain'
 import BreederContactSidebar from '@/components/BreederContactSidebar'
+import BreederLitterTimeline2A from '@/components/BreederLitterTimeline2A'
 import { generateBreederMetadata } from '@/lib/breeder-metadata'
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
@@ -72,6 +73,10 @@ export default async function ZuechterWuerfePage({
             showFullName={breeder.showFullName}
           />
         }>
+          {breeder.themeLayout === '2a' && litters.length > 0 ? (
+            <BreederLitterTimeline2A litters={litters} breederId={breeder.id} slug={params.slug} />
+          ) : (
+            <>
           <h2 className="font-serif text-2xl font-bold text-stone-900 mb-6">
             {'Würfe & Planung'}
           </h2>
@@ -212,6 +217,8 @@ export default async function ZuechterWuerfePage({
                 )
               })}
             </div>
+          )}
+            </>
           )}
         </BreederPageContent>
       </main>
