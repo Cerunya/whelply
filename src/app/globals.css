@@ -628,3 +628,93 @@ a.breeder-wurf-parent:hover { color: #805c25; text-decoration: underline; }
   .breeder-wurf-card-body { padding-right: 12px; }
   .breeder-wurf-event-content h3 { font-size: 21px; }
 }
+
+/* 2A: Hunde suchen ein Zuhause – gleich große Bildzeilen. */
+.breeder-dogs-intro { margin-bottom: 30px; }
+.breeder-dogs-intro > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--dogs-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.breeder-dogs-intro h2 {
+  margin: 0 0 10px;
+  color: var(--dogs-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.breeder-dogs-intro p { max-width: 70ch; margin: 0; color: var(--dogs-muted); font-size: 14px; line-height: 1.65; }
+.breeder-dogs-list { display: grid; gap: 24px; padding: 0 4px; }
+.breeder-dog-card {
+  display: grid;
+  grid-template-columns: minmax(230px, 35%) minmax(0, 1fr);
+  height: 290px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3ded3;
+  border-radius: 4px;
+  background: #fffefa;
+}
+.breeder-dog-image { display: block; width: 100%; height: 100%; min-width: 0; min-height: 288px; overflow: hidden; background: #eee9df; }
+.breeder-dog-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.breeder-dog-copy { display: flex; min-width: 0; padding: 28px 30px; flex-direction: column; align-items: flex-start; }
+.breeder-dog-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.breeder-dog-status { display: inline-flex; padding: 6px 11px; border-radius: 999px; background: #e5f1e5; color: #2d6444; font-size: 10px; line-height: 1.2; }
+.breeder-dog-card.status-reserved .breeder-dog-status { background: #f4eadc; color: #835c25; }
+.breeder-dog-card.status-sold .breeder-dog-status { background: #eceae5; color: #666a62; }
+.breeder-dog-top > span { color: #6f716b; font-size: 11px; }
+.breeder-dog-copy h3 { margin: 12px 0 4px; color: #26352e; font-family: Georgia, 'Times New Roman', serif; font-size: 31px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.breeder-dog-copy h3 a { color: inherit; text-decoration: none; }
+.breeder-dog-copy h3 a:hover { color: #805c25; }
+.breeder-dog-sex { display: flex; align-items: center; gap: 5px; margin: 0; color: #666a62; font-size: 12px; line-height: 1.5; }
+.breeder-dog-sex > span { color: #805c25; font-size: 15px; font-weight: 700; line-height: 1; }
+.breeder-dog-description {
+  display: -webkit-box;
+  margin: 13px 0 0;
+  overflow: hidden;
+  color: #666a62;
+  font-size: 13px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.breeder-dog-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; margin-top: auto; padding-top: 20px; }
+.breeder-dog-price { color: #26352e; font-size: 17px; line-height: 1.3; white-space: nowrap; }
+.breeder-dog-link { display: inline-flex; align-items: center; gap: 7px; color: #264c3b; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.breeder-dog-link:hover { color: #805c25; }
+.breeder-dogs-empty { padding: 48px 24px; border: 1px solid #e3ded3; border-radius: 4px; background: #fffefa; text-align: center; }
+.breeder-dogs-empty p { margin: 0; color: #666a62; font-size: 14px; }
+@media (min-width: 1800px) {
+  .breeder-dog-card { grid-template-columns: minmax(280px, 36%) minmax(0, 1fr); height: 310px; }
+  .breeder-dog-image { min-height: 308px; }
+  .breeder-dog-copy { padding: 32px 36px; }
+}
+@media (max-width: 1279px) {
+  .breeder-dog-card { grid-template-columns: 40% minmax(0, 1fr); }
+  .breeder-dog-copy { padding: 24px; }
+  .breeder-dog-copy h3 { font-size: 28px; }
+}
+@media (max-width: 1023px) {
+  .breeder-dog-card { height: 280px; }
+  .breeder-dog-image { min-height: 278px; }
+}
+@media (max-width: 639px) {
+  .breeder-dogs-intro h2 { font-size: 29px; }
+  .breeder-dogs-intro p { font-size: 13px; }
+  .breeder-dog-card { grid-template-columns: 1fr; height: 530px; }
+  .breeder-dog-image { height: 230px; min-height: 230px; }
+  .breeder-dog-copy { height: 300px; padding: 23px; }
+  .breeder-dog-copy h3 { font-size: 28px; }
+  .breeder-dog-description { font-size: 12px; }
+}
+@media (max-width: 374px) {
+  .breeder-dog-copy { padding: 20px 18px; }
+  .breeder-dog-bottom { gap: 10px; }
+  .breeder-dog-price { font-size: 15px; }
+  .breeder-dog-link { font-size: 11px; }
+}

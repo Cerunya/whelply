@@ -55,7 +55,7 @@ export default function BreederPageHeader({
     { id: 'profil', label: 'Profil', href: `/zuechter/${slug}`, show: true },
     { id: 'ueber-uns', label: 'Über uns', href: `/zuechter/${slug}/ueber-uns`, show: true },
     { id: 'wuerfe', label: 'Würfe & Planung', href: `/zuechter/${slug}/wuerfe`, show: tabs.wuerfe },
-    { id: 'hunde', label: 'Hunde zu vergeben', href: `/zuechter/${slug}/hunde`, show: tabs.erwachseneHunde },
+    { id: 'hunde', label: 'Hunde suchen ein Zuhause', href: `/zuechter/${slug}/hunde`, show: tabs.erwachseneHunde },
     { id: 'zuchthunde', label: 'Unsere Hunde', href: `/zuechter/${slug}/zuchthunde`, show: tabs.zuchthunde },
     { id: 'aktuelles', label: 'Aktuelles', href: `/zuechter/${slug}/aktuelles`, show: tabs.aktuelles },
     { id: 'galerie', label: 'Galerie', href: `/zuechter/${slug}/galerie`, show: tabs.galerie },
