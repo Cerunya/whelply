@@ -531,20 +531,22 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
   line-height: 1.2;
 }
 .breeder-wurf-intro p { max-width: 65ch; margin: 0; color: var(--wurf-muted); font-size: 14px; line-height: 1.65; }
-.breeder-wurf-timeline-list { position: relative; display: grid; gap: 26px; }
+.breeder-wurf-timeline-list { position: relative; display: grid; gap: 26px; padding: 0 4px; }
 .breeder-wurf-timeline-list::before {
   content: '';
   position: absolute;
   top: 22px;
   bottom: 22px;
-  left: 81px;
+  left: 85px;
   width: 1px;
   background: var(--wurf-line);
 }
 .breeder-wurf-event { display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 34px; align-items: start; position: relative; }
 .breeder-wurf-marker { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 22px; }
 .breeder-wurf-marker span {
-  padding: 2px 0;
+  display: inline-block;
+  padding: 4px 6px;
+  border-radius: 4px;
   background: var(--wurf-marker);
   color: var(--wurf-accent);
   font-size: 9px;
@@ -553,6 +555,7 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
   line-height: 1.5;
   text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .breeder-wurf-marker i { display: block; width: 13px; height: 13px; flex-shrink: 0; border: 3px solid var(--wurf-marker); border-radius: 50%; background: var(--wurf-accent); box-shadow: 0 0 0 1px var(--wurf-accent); }
 .breeder-wurf-event.status-available .breeder-wurf-marker i { background: #6f9872; box-shadow: 0 0 0 1px #6f9872; }
@@ -563,6 +566,7 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
   min-width: 0;
   overflow: hidden;
   border: 1px solid #e3ded3;
+  border-radius: 4px;
   background: #fffefa;
 }
 .breeder-wurf-card-image { display: block; width: 100%; height: 100%; min-width: 0; min-height: 280px; overflow: hidden; }
@@ -604,7 +608,7 @@ a.breeder-wurf-parent:hover { color: #805c25; text-decoration: underline; }
 @media (max-width: 639px) {
   .breeder-wurf-intro h2 { font-size: 29px; }
   .breeder-wurf-intro p { font-size: 13px; }
-  .breeder-wurf-timeline-list::before { left: 13px; }
+  .breeder-wurf-timeline-list::before { left: 17px; }
   .breeder-wurf-event { grid-template-columns: 27px minmax(0, 1fr); gap: 13px; }
   .breeder-wurf-marker { padding-top: 24px; }
   .breeder-wurf-marker span { display: none; }
