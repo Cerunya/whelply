@@ -511,12 +511,12 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
   .breeder-home-dog-card h3 { font-size: 18px; }
 }
 
-/* 2A: Würfe und Planung als ruhiger Zeitstrahl mit begrenzter Innenbreite. */
+/* 2A: Zeitstrahl mit einheitlichen Karten und vollflächiger linker Bildspalte. */
 .breeder-wurf-intro { margin-bottom: 32px; }
 .breeder-wurf-intro > span {
   display: block;
   margin-bottom: 8px;
-  color: var(--breeder-accent, #a57428);
+  color: var(--wurf-accent);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -524,71 +524,102 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
 }
 .breeder-wurf-intro h2 {
   margin: 0 0 10px;
-  color: #26352e;
+  color: var(--wurf-text);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 35px;
   font-weight: 600;
   line-height: 1.2;
 }
-.breeder-wurf-intro p { max-width: 65ch; margin: 0; color: #666a62; font-size: 14px; line-height: 1.65; }
-.breeder-wurf-timeline-list { position: relative; }
+.breeder-wurf-intro p { max-width: 65ch; margin: 0; color: var(--wurf-muted); font-size: 14px; line-height: 1.65; }
+.breeder-wurf-timeline-list { position: relative; display: grid; gap: 26px; }
 .breeder-wurf-timeline-list::before {
   content: '';
   position: absolute;
-  top: 14px;
-  bottom: 35px;
-  left: 30px;
+  top: 22px;
+  bottom: 22px;
+  left: 81px;
   width: 1px;
-  background: #d5cbb9;
+  background: var(--wurf-line);
 }
-.breeder-wurf-event { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 22px; position: relative; padding-bottom: 40px; }
-.breeder-wurf-marker { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.breeder-wurf-event { display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 34px; align-items: start; position: relative; }
+.breeder-wurf-marker { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 22px; }
 .breeder-wurf-marker span {
-  padding: 2px;
-  background: #fcfaf4;
-  color: #8a6d3a;
+  padding: 2px 0;
+  background: var(--wurf-marker);
+  color: var(--wurf-accent);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: .06em;
+  line-height: 1.5;
+  text-align: center;
   text-transform: uppercase;
 }
-.breeder-wurf-marker i { display: block; width: 13px; height: 13px; border: 3px solid #fcfaf4; border-radius: 50%; background: #968975; box-shadow: 0 0 0 1px #c6bdad; }
-.breeder-wurf-event.status-available .breeder-wurf-marker i { background: #53825c; }
-.breeder-wurf-event.status-pregnant .breeder-wurf-marker i { background: #b38b50; }
-.breeder-wurf-event-content { min-width: 0; }
-.breeder-wurf-event-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
-.breeder-wurf-event-top strong { color: #69675f; font-size: 11px; }
-.breeder-wurf-event.status-available .breeder-wurf-event-top strong { color: #2f6849; }
-.breeder-wurf-event.status-pregnant .breeder-wurf-event-top strong { color: #946427; }
-.breeder-wurf-event-top > span { color: #77776d; font-size: 11px; }
-.breeder-wurf-event-content h3 { margin: 7px 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: 29px; font-weight: 600; line-height: 1.25; }
+.breeder-wurf-marker i { display: block; width: 13px; height: 13px; flex-shrink: 0; border: 3px solid var(--wurf-marker); border-radius: 50%; background: var(--wurf-accent); box-shadow: 0 0 0 1px var(--wurf-accent); }
+.breeder-wurf-event.status-available .breeder-wurf-marker i { background: #6f9872; box-shadow: 0 0 0 1px #6f9872; }
+.breeder-wurf-event-content {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  height: 280px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3ded3;
+  background: #fffefa;
+}
+.breeder-wurf-card-image { display: block; width: 100%; height: 100%; min-height: 280px; overflow: hidden; }
+.breeder-wurf-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.breeder-wurf-card-body { display: flex; min-width: 0; padding: 28px 30px 28px 0; flex-direction: column; align-items: flex-start; }
+.breeder-wurf-event-top { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
+.breeder-wurf-event-top strong { display: inline-flex; padding: 6px 11px; border-radius: 999px; background: #eee9df; color: #665f53; font-size: 10px; line-height: 1.2; }
+.breeder-wurf-event.status-available .breeder-wurf-event-top strong { background: #e5f1e5; color: #2d6444; }
+.breeder-wurf-event.status-pregnant .breeder-wurf-event-top strong { background: #f4eadc; color: #835c25; }
+.breeder-wurf-event-top > span { color: #6f716b; font-size: 11px; }
+.breeder-wurf-event-content h3 { margin: 14px 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 600; line-height: 1.2; }
 .breeder-wurf-event-content h3 a { color: #26352e; text-decoration: none; }
-.breeder-wurf-event-content h3 a:hover { color: var(--breeder-accent, #946427); }
-.breeder-wurf-date { margin: 6px 0 0; color: #666a62; font-size: 13px; line-height: 1.55; }
-.breeder-wurf-event-details { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
-.breeder-wurf-event-details > img { width: 130px; height: 100px; flex-shrink: 0; border-radius: 4px; object-fit: cover; }
-.breeder-wurf-event-details p { margin: 0; color: #666a62; font-size: 13px; line-height: 1.6; }
-.breeder-wurf-event-details .breeder-wurf-available { color: #2f6849; font-size: 12px; font-weight: 600; }
+.breeder-wurf-event-content h3 a:hover { color: #805c25; }
+.breeder-wurf-date { margin: 8px 0 0; color: #666a62; font-size: 13px; line-height: 1.55; }
+.breeder-wurf-handover { margin: 7px 0 0; color: #666a62; font-size: 12px; line-height: 1.5; }
+.breeder-wurf-available { margin: 9px 0 0; color: #2f6849; font-size: 12px; font-weight: 700; line-height: 1.5; }
 .breeder-wurf-parents { display: flex; flex-wrap: wrap; gap: 7px 16px; margin-top: 12px; }
 .breeder-wurf-parents a, .breeder-wurf-parents span { color: #666a62; font-size: 11px; line-height: 1.5; text-decoration: none; }
-.breeder-wurf-parents a:hover { color: var(--breeder-accent, #946427); text-decoration: underline; }
-.breeder-wurf-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #264c3b; font-size: 12px; font-weight: 700; text-decoration: none; }
-.breeder-wurf-more:hover { color: var(--breeder-accent, #946427); }
+.breeder-wurf-parents a:hover { color: #805c25; text-decoration: underline; }
+.breeder-wurf-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; color: #264c3b; font-size: 12px; font-weight: 700; text-decoration: none; }
+.breeder-wurf-more:hover { color: #805c25; }
 
-@media (min-width: 1024px) {
-  .breeder-content-panel:has(.breeder-wurf-timeline) > .flex { max-width: 1248px; margin: 0 auto; gap: 48px; }
-  .breeder-content-panel:has(.breeder-wurf-timeline) .breeder-content-main { max-width: 900px; }
+@media (min-width: 1800px) {
+  .breeder-wurf-event-content { grid-template-columns: minmax(300px, 36%) minmax(0, 1fr); height: 300px; }
+  .breeder-wurf-card-image { min-height: 300px; }
+  .breeder-wurf-card-body { padding-top: 32px; padding-bottom: 32px; }
+}
+@media (max-width: 1279px) {
+  .breeder-wurf-event-content { grid-template-columns: minmax(180px, 38%) minmax(0, 1fr); }
+  .breeder-wurf-card-body { padding-right: 22px; }
+  .breeder-wurf-event-content h3 { font-size: 26px; }
+}
+@media (max-width: 1023px) {
+  .breeder-wurf-event-content { height: 270px; }
+  .breeder-wurf-card-image { min-height: 270px; }
+  .breeder-wurf-card-body { padding: 23px 23px 23px 0; }
 }
 @media (max-width: 639px) {
   .breeder-wurf-intro h2 { font-size: 29px; }
   .breeder-wurf-intro p { font-size: 13px; }
-  .breeder-wurf-timeline-list::before { left: 23px; }
-  .breeder-wurf-event { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
-  .breeder-wurf-event-content h3 { font-size: 25px; }
-  .breeder-wurf-event-details { align-items: flex-start; gap: 13px; }
-  .breeder-wurf-event-details > img { width: 92px; height: 105px; }
+  .breeder-wurf-timeline-list::before { left: 13px; }
+  .breeder-wurf-event { grid-template-columns: 27px minmax(0, 1fr); gap: 13px; }
+  .breeder-wurf-marker { padding-top: 24px; }
+  .breeder-wurf-marker span { display: none; }
+  .breeder-wurf-event-content { grid-template-columns: 38% minmax(0, 1fr); height: 310px; }
+  .breeder-wurf-card-image { min-height: 310px; }
+  .breeder-wurf-card-body { padding: 18px 16px 18px 0; }
+  .breeder-wurf-event-top { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .breeder-wurf-event-top > span { display: none; }
+  .breeder-wurf-event-content h3 { margin-top: 10px; font-size: 23px; overflow-wrap: anywhere; }
+  .breeder-wurf-date { font-size: 11px; }
+  .breeder-wurf-handover, .breeder-wurf-available { font-size: 11px; }
+  .breeder-wurf-parents { flex-direction: column; gap: 4px; margin-top: 8px; }
+  .breeder-wurf-parents a, .breeder-wurf-parents span { font-size: 10px; overflow-wrap: anywhere; }
 }
-@media (max-width: 399px) {
-  .breeder-wurf-event-details { flex-direction: column; }
-  .breeder-wurf-event-details > img { width: 100%; height: 160px; }
+@media (max-width: 374px) {
+  .breeder-wurf-event-content { grid-template-columns: 34% minmax(0, 1fr); }
+  .breeder-wurf-card-body { padding-right: 12px; }
+  .breeder-wurf-event-content h3 { font-size: 21px; }
 }

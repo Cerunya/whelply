@@ -74,7 +74,7 @@ export default async function ZuechterWuerfePage({
           />
         }>
           {breeder.themeLayout === '2a' && litters.length > 0 ? (
-            <BreederLitterTimeline2A litters={litters} breederId={breeder.id} slug={params.slug} />
+            <BreederLitterTimeline2A litters={litters} breederId={breeder.id} slug={params.slug} bgColor={breeder.themeBgColor} accentColor={breeder.themeAccentColor} />
           ) : (
             <>
           <h2 className="font-serif text-2xl font-bold text-stone-900 mb-6">
