@@ -565,9 +565,9 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
   border: 1px solid #e3ded3;
   background: #fffefa;
 }
-.breeder-wurf-card-image { display: block; width: 100%; height: 100%; min-height: 280px; overflow: hidden; }
-.breeder-wurf-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.breeder-wurf-card-body { display: flex; min-width: 0; padding: 28px 30px 28px 0; flex-direction: column; align-items: flex-start; }
+.breeder-wurf-card-image { display: block; width: 100%; height: 100%; min-width: 0; min-height: 280px; overflow: hidden; }
+.breeder-wurf-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.breeder-wurf-card-body { display: flex; min-width: 0; padding: 28px 30px; flex-direction: column; align-items: flex-start; }
 .breeder-wurf-event-top { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
 .breeder-wurf-event-top strong { display: inline-flex; padding: 6px 11px; border-radius: 999px; background: #eee9df; color: #665f53; font-size: 10px; line-height: 1.2; }
 .breeder-wurf-event.status-available .breeder-wurf-event-top strong { background: #e5f1e5; color: #2d6444; }
@@ -580,8 +580,9 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
 .breeder-wurf-handover { margin: 7px 0 0; color: #666a62; font-size: 12px; line-height: 1.5; }
 .breeder-wurf-available { margin: 9px 0 0; color: #2f6849; font-size: 12px; font-weight: 700; line-height: 1.5; }
 .breeder-wurf-parents { display: flex; flex-wrap: wrap; gap: 7px 16px; margin-top: 12px; }
-.breeder-wurf-parents a, .breeder-wurf-parents span { color: #666a62; font-size: 11px; line-height: 1.5; text-decoration: none; }
-.breeder-wurf-parents a:hover { color: #805c25; text-decoration: underline; }
+.breeder-wurf-parent { display: inline-flex; align-items: center; gap: 5px; color: #666a62; font-size: 11px; line-height: 1.5; text-decoration: none; }
+.breeder-wurf-parent-symbol { color: #805c25; font-size: 15px; font-weight: 700; line-height: 1; }
+a.breeder-wurf-parent:hover { color: #805c25; text-decoration: underline; }
 .breeder-wurf-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; color: #264c3b; font-size: 12px; font-weight: 700; text-decoration: none; }
 .breeder-wurf-more:hover { color: #805c25; }
 
@@ -598,7 +599,7 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
 @media (max-width: 1023px) {
   .breeder-wurf-event-content { height: 270px; }
   .breeder-wurf-card-image { min-height: 270px; }
-  .breeder-wurf-card-body { padding: 23px 23px 23px 0; }
+  .breeder-wurf-card-body { padding: 23px; }
 }
 @media (max-width: 639px) {
   .breeder-wurf-intro h2 { font-size: 29px; }
@@ -609,14 +610,14 @@ body:has(.breeder-header-2a) .breeder-home-dog-placeholder { background: color-m
   .breeder-wurf-marker span { display: none; }
   .breeder-wurf-event-content { grid-template-columns: 38% minmax(0, 1fr); height: 310px; }
   .breeder-wurf-card-image { min-height: 310px; }
-  .breeder-wurf-card-body { padding: 18px 16px 18px 0; }
+  .breeder-wurf-card-body { padding: 18px 16px; }
   .breeder-wurf-event-top { align-items: flex-start; flex-direction: column; gap: 5px; }
   .breeder-wurf-event-top > span { display: none; }
   .breeder-wurf-event-content h3 { margin-top: 10px; font-size: 23px; overflow-wrap: anywhere; }
   .breeder-wurf-date { font-size: 11px; }
   .breeder-wurf-handover, .breeder-wurf-available { font-size: 11px; }
   .breeder-wurf-parents { flex-direction: column; gap: 4px; margin-top: 8px; }
-  .breeder-wurf-parents a, .breeder-wurf-parents span { font-size: 10px; overflow-wrap: anywhere; }
+  .breeder-wurf-parent { font-size: 10px; overflow-wrap: anywhere; }
 }
 @media (max-width: 374px) {
   .breeder-wurf-event-content { grid-template-columns: 34% minmax(0, 1fr); }

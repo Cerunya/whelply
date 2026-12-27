@@ -95,9 +95,9 @@ export default function BreederLitterTimeline2A({ litters, breederId, slug, bgCo
                   )}
                   {(litter.dam || litter.sire || litter.sireExternal) && (
                     <div className="breeder-wurf-parents">
-                      {litter.dam && <Link href={getDogLink(litter.dam, breederId)}>Mutter: {litter.dam.name}</Link>}
-                      {litter.sire ? <Link href={getDogLink(litter.sire, breederId)}>Vater: {litter.sire.name}</Link>
-                        : litter.sireExternal && <span>Vater: {litter.sireExternal}</span>}
+                      {litter.dam && <Link className="breeder-wurf-parent" href={getDogLink(litter.dam, breederId)}><span className="breeder-wurf-parent-symbol" aria-hidden="true">♀</span>Mutter: {litter.dam.name}</Link>}
+                      {litter.sire ? <Link className="breeder-wurf-parent" href={getDogLink(litter.sire, breederId)}><span className="breeder-wurf-parent-symbol" aria-hidden="true">♂</span>Vater: {litter.sire.name}</Link>
+                        : litter.sireExternal && <span className="breeder-wurf-parent"><span className="breeder-wurf-parent-symbol" aria-hidden="true">♂</span>Vater: {litter.sireExternal}</span>}
                     </div>
                   )}
                   <Link className="breeder-wurf-more" href={`/zuechter/${slug}/wuerfe/${litter.id}`}>Zum Wurf <span aria-hidden="true">→</span></Link>
