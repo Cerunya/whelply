@@ -51,6 +51,7 @@ export function middleware(request: NextRequest) {
       '/datenschutz',
       '/agb',
       '/badges',
+      '/zuchtverbaende',
       '/inserate/',
     ]
 
