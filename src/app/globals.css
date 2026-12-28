@@ -191,6 +191,21 @@ body {
   word-break: break-word;
 }
 
+.breeder-contact-v3 .contact-club-link {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .18s;
+}
+
+.breeder-contact-v3 .contact-club-link:hover,
+.breeder-contact-v3 .contact-club-link:focus-visible {
+  color: var(--contact-accent);
+  text-decoration: underline;
+}
+
 .breeder-contact-v3 .contact-verification {
   display: flex;
   align-items: flex-start;
@@ -738,7 +753,9 @@ a.breeder-wurf-parent:hover { color: #805c25; text-decoration: underline; }
 .breeder-puppy-heading h2, .breeder-parents-2a > h2 { margin: 0; color: var(--litter-text); font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 600; }
 .breeder-puppy-heading > span { color: var(--litter-muted); font-size: 11px; }
 .breeder-puppy-list { display: grid; gap: 22px; padding: 0 4px; }
-.breeder-puppy-card { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); height: 290px; min-width: 0; overflow: hidden; border: 1px solid #e3ded3; border-radius: 4px; background: #fffefa; cursor: pointer; text-decoration: none; transition: border-color .18s, box-shadow .18s; }
+.breeder-puppy-card { position: relative; display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); height: 290px; min-width: 0; overflow: hidden; border: 1px solid #e3ded3; border-radius: 4px; background: #fffefa; cursor: pointer; text-decoration: none; transition: border-color .18s, box-shadow .18s; }
+.breeder-puppy-card-hitbox { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.breeder-puppy-card-hitbox:focus-visible { outline: 3px solid #a57428; outline-offset: -3px; }
 .breeder-puppy-card:hover { border-color: #a57428; box-shadow: 0 5px 18px #26352e12; }
 .breeder-puppy-card.status-sold { border-color: #d8d7d2; background: #f0efeb; }
 .breeder-puppy-card.status-sold .breeder-puppy-image img { filter: grayscale(1); opacity: .55; }
@@ -756,9 +773,11 @@ a.breeder-wurf-parent:hover { color: #805c25; text-decoration: underline; }
 .breeder-puppy-sex.female { background: #f7e8ef; color: #8a4762; }
 .breeder-puppy-sex > span { color: inherit; font-size: 15px; font-weight: 700; }
 .breeder-puppy-description { display: -webkit-box; margin: 10px 0 0; overflow: hidden; color: #666a62; font-size: 13px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.breeder-puppy-health { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
-.breeder-puppy-health > span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border: 1px solid #dfddd3; border-radius: 999px; background: #fffefa; color: #666a62; font-size: 9px; line-height: 1.2; }
-.breeder-puppy-health > span > span { color: #365b49; font-weight: 700; }
+.breeder-puppy-health { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.breeder-puppy-health > a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border: 1px solid #dfddd3; border-radius: 999px; background: #fffefa; color: #666a62; font-size: 9px; line-height: 1.2; text-decoration: none; transition: border-color .18s, color .18s; }
+.breeder-puppy-health > a > span { color: #365b49; font-weight: 700; }
+.breeder-puppy-health > a:hover { border-color: #a57428; color: #805c25; }
+.breeder-puppy-health > a:focus-visible { outline: 2px solid #a57428; outline-offset: 2px; }
 .breeder-puppy-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin-top: auto; padding-top: 14px; }
 .breeder-puppy-price { color: #26352e; font-size: 17px; white-space: nowrap; }
 .breeder-puppy-link { display: inline-flex; align-items: center; gap: 7px; color: #264c3b; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }

@@ -106,20 +106,21 @@ export default function BreederLitterDetail2A({ litter, breederId, slug, bgColor
         const puppyStatus = listing.status === 'sold' ? 'Verkauft' : listing.status === 'reserved' ? 'Reserviert' : 'Verfügbar'
         const price = listing.priceCents ? `${(listing.priceCents / 100).toLocaleString('de-DE')} €` : 'Auf Anfrage'
         const health = [
-          listing.hasPedigree && 'Ahnentafel',
-          listing.isVaccinated && 'Geimpft',
-          listing.isDewormed && 'Entwurmt',
-          listing.isChipped && 'Gechipt',
-        ].filter(Boolean) as string[]
-        return <Link className={`breeder-puppy-card status-${listing.status}`} key={listing.id} href={href} aria-label={`${puppyTitle} ansehen`}>
+          listing.hasPedigree && { label: 'Ahnentafel', id: 'ahnentafel' },
+          listing.isVaccinated && { label: 'Geimpft', id: 'geimpft' },
+          listing.isDewormed && { label: 'Entwurmt', id: 'entwurmt' },
+          listing.isChipped && { label: 'Gechipt', id: 'gechipt' },
+        ].filter(Boolean) as { label: string; id: string }[]
+        return <article className={`breeder-puppy-card status-${listing.status}`} key={listing.id}>
+          <Link className="breeder-puppy-card-hitbox" href={href} aria-label={`${puppyTitle} ansehen`} />
           <span className="breeder-puppy-image"><img src={listing.media[0]?.url || '/images/dog-placeholder.svg'} alt={puppyTitle} /></span>
           <div className="breeder-puppy-copy">
             <div className="breeder-puppy-title"><div><h3>{puppyTitle}</h3>{listing.sex && <Sex sex={listing.sex} />}</div><strong className="breeder-puppy-status">{puppyStatus}</strong></div>
             {listing.description && <p className="breeder-puppy-description">{listing.description}</p>}
-            {health.length > 0 && <div className="breeder-puppy-health">{health.map(item => <span key={item}><span aria-hidden="true">✓</span>{item}</span>)}</div>}
+            {health.length > 0 && <div className="breeder-puppy-health">{health.map(item => <Link key={item.id} href={`/badges#${item.id}`} aria-label={`${item.label}: Bedeutung erfahren`}><span aria-hidden="true">✓</span>{item.label}</Link>)}</div>}
             <div className="breeder-puppy-bottom"><strong className="breeder-puppy-price">{price}</strong><span className="breeder-puppy-link">Zum Welpen <span aria-hidden="true">→</span></span></div>
           </div>
-        </Link>
+        </article>
       })}
     </div>}
 

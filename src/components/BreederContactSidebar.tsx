@@ -1,6 +1,7 @@
 'use client'
 
 import type { CSSProperties } from 'react'
+import Link from 'next/link'
 import NachrichtButton from './NachrichtButton'
 import { verbandHref } from '@/lib/verbaende'
 
@@ -118,7 +119,7 @@ export default function BreederContactSidebar({
           {shownVerbaende.length > 0 && (
             <div className="contact-clubs" aria-label="Zuchtvereine">
               {shownVerbaende.map((club) => (
-                <p key={club}><a href={verbandHref(club)} className="transition-colors hover:text-[var(--contact-accent)] hover:underline">{club}</a></p>
+                <p key={club}><Link href={verbandHref(club)} className="contact-club-link" aria-label={`${club}: Zuchtverband ansehen`}>{club}<span aria-hidden="true"> ↗</span></Link></p>
               ))}
             </div>
           )}
