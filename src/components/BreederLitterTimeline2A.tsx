@@ -76,14 +76,15 @@ export default function BreederLitterTimeline2A({ litters, breederId, slug, bgCo
             <article className={`breeder-wurf-event status-${litter.status}`} key={litter.id}>
               <div className="breeder-wurf-marker" aria-hidden="true"><span>{marker}</span><i /></div>
               <div className="breeder-wurf-event-content">
-                <Link className="breeder-wurf-card-image" href={`/zuechter/${slug}/wuerfe/${litter.id}`}>
+                <Link className="breeder-wurf-card-hitbox" href={`/zuechter/${slug}/wuerfe/${litter.id}`} aria-label={`${title}: Wurf ansehen`} />
+                <span className="breeder-wurf-card-image">
                   {litter.media[0]?.url
                     ? <img src={litter.media[0].url} alt={title} />
                     : <img src="/images/dog-placeholder.svg" alt={`Noch kein Foto für ${title}`} />}
-                </Link>
+                </span>
                 <div className="breeder-wurf-card-body">
                   <div className="breeder-wurf-event-top"><strong>{statusLabel}</strong><span>{litter.breed.nameDe}</span></div>
-                  <h3><Link href={`/zuechter/${slug}/wuerfe/${litter.id}`}>{title}</Link></h3>
+                  <h3>{title}</h3>
                   <p className="breeder-wurf-date">{date}</p>
                   {litter.handoverDate && <p className="breeder-wurf-handover">Abgabe ab {litter.handoverDate.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}</p>}
                   {litter.status === 'available' && available.length > 0 && (
@@ -100,7 +101,7 @@ export default function BreederLitterTimeline2A({ litters, breederId, slug, bgCo
                         : litter.sireExternal && <span className="breeder-wurf-parent"><span className="breeder-wurf-parent-symbol" aria-hidden="true">♂</span>Vater: {litter.sireExternal}</span>}
                     </div>
                   )}
-                  <Link className="breeder-wurf-more" href={`/zuechter/${slug}/wuerfe/${litter.id}`}>Zum Wurf <span aria-hidden="true">→</span></Link>
+                  <span className="breeder-wurf-more">Zum Wurf <span aria-hidden="true">→</span></span>
                 </div>
               </div>
             </article>
