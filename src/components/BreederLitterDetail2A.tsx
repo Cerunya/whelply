@@ -46,7 +46,7 @@ function formatDate(date: Date) {
   return date.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })
 }
 function Sex({ sex }: { sex: string }) {
-  return <span className="breeder-puppy-sex"><span aria-hidden="true">{sex === 'male' ? '♂' : '♀'}</span>{sex === 'male' ? 'Rüde' : 'Hündin'}</span>
+  return <span className={`breeder-puppy-sex ${sex}`}><span aria-hidden="true">{sex === 'male' ? '♂' : '♀'}</span>{sex === 'male' ? 'Rüde' : 'Hündin'}</span>
 }
 function ParentCard({ dog, breederId, role }: { dog: ParentDog; breederId: string; role: 'Mutter' | 'Vater' }) {
   return <Link className="breeder-parent-card-2a" href={getDogLink(dog, breederId)}>
@@ -72,7 +72,8 @@ export default function BreederLitterDetail2A({ litter, breederId, slug, bgColor
   const title = litter.name || litter.breed.nameDe
   const males = litter.listings.filter(listing => listing.sex === 'male')
   const females = litter.listings.filter(listing => listing.sex === 'female')
-  const available = litter.listings.filter(listing => listing.status === 'available').length
+  const availableMales = males.filter(listing => listing.status === 'available').length
+  const availableFemales = females.filter(listing => listing.status === 'available').length
   const statusLabel = litter.status === 'planned' ? 'Geplant'
     : litter.status === 'pregnant' ? 'Trächtig'
     : litter.status === 'born' ? 'Geboren'
@@ -87,11 +88,11 @@ export default function BreederLitterDetail2A({ litter, breederId, slug, bgColor
       <div className="breeder-litter-copy">
         <span className="breeder-litter-eyebrow">{litter.breed.nameDe} · {statusLabel}</span>
         <h1>{title}</h1>
-        <p className="breeder-litter-date"><span aria-hidden="true">▦</span>{litter.bornDate ? `Geboren am ${formatDate(litter.bornDate)}` : litter.expectedDate ? `Erwartet ${litter.expectedDate}` : 'Zeitraum wird noch bekannt gegeben'}</p>
+        <p className="breeder-litter-date"><svg className="breeder-calendar-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{litter.bornDate ? `Geboren am ${formatDate(litter.bornDate)}` : litter.expectedDate ? `Erwartet ${litter.expectedDate}` : 'Zeitraum wird noch bekannt gegeben'}</p>
         {litter.handoverDate && <p>Abgabebereit ab {formatDate(litter.handoverDate)}</p>}
         {litter.listings.length > 0 && <div className="breeder-litter-counts">
-          <strong>{males.length} {males.length === 1 ? 'Rüde' : 'Rüden'} · {females.length} {females.length === 1 ? 'Hündin' : 'Hündinnen'}</strong>
-          {available > 0 && <span>{available} {available === 1 ? 'Welpe' : 'Welpen'} noch frei</span>}
+          <strong>{males.length} {males.length === 1 ? 'Rüde' : 'Rüden'}, {females.length} {females.length === 1 ? 'Hündin' : 'Hündinnen'} gesamt</strong>
+          {(availableMales > 0 || availableFemales > 0) && <span>· {availableMales} {availableMales === 1 ? 'Rüde' : 'Rüden'} / {availableFemales} {availableFemales === 1 ? 'Hündin' : 'Hündinnen'} noch frei</span>}
         </div>}
         {litter.notes && <p className="breeder-litter-notes">{litter.notes}</p>}
       </div>
@@ -110,15 +111,15 @@ export default function BreederLitterDetail2A({ litter, breederId, slug, bgColor
           listing.isDewormed && 'Entwurmt',
           listing.isChipped && 'Gechipt',
         ].filter(Boolean) as string[]
-        return <article className={`breeder-puppy-card status-${listing.status}`} key={listing.id}>
-          <Link className="breeder-puppy-image" href={href} aria-label={`${puppyTitle} ansehen`}><img src={listing.media[0]?.url || '/images/dog-placeholder.svg'} alt={puppyTitle} /></Link>
+        return <Link className={`breeder-puppy-card status-${listing.status}`} key={listing.id} href={href} aria-label={`${puppyTitle} ansehen`}>
+          <span className="breeder-puppy-image"><img src={listing.media[0]?.url || '/images/dog-placeholder.svg'} alt={puppyTitle} /></span>
           <div className="breeder-puppy-copy">
-            <div className="breeder-puppy-title"><div><h3><Link href={href}>{puppyTitle}</Link></h3>{listing.sex && <Sex sex={listing.sex} />}</div><strong className="breeder-puppy-status">{puppyStatus}</strong></div>
+            <div className="breeder-puppy-title"><div><h3>{puppyTitle}</h3>{listing.sex && <Sex sex={listing.sex} />}</div><strong className="breeder-puppy-status">{puppyStatus}</strong></div>
             {listing.description && <p className="breeder-puppy-description">{listing.description}</p>}
             {health.length > 0 && <div className="breeder-puppy-health">{health.map(item => <span key={item}><span aria-hidden="true">✓</span>{item}</span>)}</div>}
-            <div className="breeder-puppy-bottom"><strong className="breeder-puppy-price">{price}</strong><Link className="breeder-puppy-link" href={href}>Zum Welpen <span aria-hidden="true">→</span></Link></div>
+            <div className="breeder-puppy-bottom"><strong className="breeder-puppy-price">{price}</strong><span className="breeder-puppy-link">Zum Welpen <span aria-hidden="true">→</span></span></div>
           </div>
-        </article>
+        </Link>
       })}
     </div>}
 
