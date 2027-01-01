@@ -77,16 +77,17 @@ export default function BreederDogs2A({ dogs, slug, baseUrl, bgColor, accentColo
   }
 
   const activeDogs = dogs.filter((dog) => !dog.isRetired)
-  const availableStuds = activeDogs.filter((dog) => dog.sex === 'male' && dog.isStud && dog.listings.length > 0)
+  const availableStuds = activeDogs.filter((dog) => dog.sex === 'male' && dog.isStud)
   const groups: Record<GroupFilter, BreedingDog2A[]> = {
     females: activeDogs.filter((dog) => dog.sex === 'female'),
     males: activeDogs.filter((dog) => dog.sex === 'male'),
     studs: availableStuds,
     retired: dogs.filter((dog) => dog.isRetired),
   }
+  // Bewahrt die bestehende Funktion: isStud kennzeichnet verfügbare Deckrüden.
   const allGroups: Record<GroupFilter, BreedingDog2A[]> = {
     ...groups,
-    males: activeDogs.filter((dog) => dog.sex === 'male' && !(dog.isStud && dog.listings.length > 0)),
+    males: activeDogs.filter((dog) => dog.sex === 'male' && !dog.isStud),
   }
   const filters: { id: Filter; label: string; heading: string }[] = [
     { id: 'all', label: 'Alle Zuchthunde', heading: 'Alle Zuchthunde' },
