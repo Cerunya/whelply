@@ -7,6 +7,7 @@ import BreederFooter from '@/components/BreederFooter'
 import BreederPageHeader from '@/components/BreederPageHeader'
 import BreederPageContent from '@/components/BreederPageContent'
 import BreederContactSidebar from '@/components/BreederContactSidebar'
+import BreederDogs2A from '@/components/BreederDogs2A'
 import { getBreederBySlug, getBreederTabs } from '@/lib/breeder'
 import { generateBreederMetadata } from '@/lib/breeder-metadata'
 const BASE = process.env.NEXT_PUBLIC_APP_URL || 'https://whelply.de'
@@ -30,6 +31,11 @@ export default async function ZuechterZuchthundePage({ params }: { params: { slu
     include: {
       breed: { select: { nameDe: true } },
       media: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], select: { url: true, purpose: true, isPrimary: true } },
+      listings: {
+        where: { type: 'stud', status: 'available' },
+        take: 1,
+        select: { id: true },
+      },
     },
     orderBy: { name: 'asc' },
   })
@@ -74,6 +80,16 @@ export default async function ZuechterZuchthundePage({ params }: { params: { slu
             fullName={breeder.fullName} showFullName={breeder.showFullName}
           />
         }>
+          {breeder.themeLayout === '2a' ? (
+            <BreederDogs2A
+              dogs={allDogs}
+              slug={params.slug}
+              baseUrl={BASE}
+              bgColor={breeder.themeBgColor}
+              accentColor={breeder.themeAccentColor}
+            />
+          ) : (
+            <>
           {males.length === 0 && females.length === 0 && (
             <div className="text-center py-16 bg-white rounded-2xl border border-cream-deep">
               <p className="text-stone-400 text-sm">Noch keine Zuchthunde vorgestellt.</p>
@@ -99,6 +115,8 @@ export default async function ZuechterZuchthundePage({ params }: { params: { slu
           )}
 
           
+            </>
+          )}
         </BreederPageContent>
       </main>
       <BreederFooter
