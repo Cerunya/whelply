@@ -1,0 +1,42 @@
+/* 2A: Aktuelles als gerahmtes Zuchttagebuch. */
+.breeder-news-list { display: grid; gap: 24px; }
+.breeder-news-card { display: grid; grid-template-columns: 100px 150px minmax(0, 1fr); align-items: start; gap: 22px; padding: 24px; border: 1px solid #ded8cc; border-radius: 4px; background: #fffefa; color: #26352e; text-decoration: none; transition: border-color .18s, box-shadow .18s; }
+.breeder-news-card:hover { border-color: #a57428; box-shadow: 0 5px 18px #26352e12; }
+.breeder-news-card:focus-visible { outline: 3px solid #a57428; outline-offset: 3px; }
+.breeder-news-card > time { display: flex; flex-direction: column; color: #72756e; font-size: 10px; line-height: 1.5; }
+.breeder-news-card > time strong { color: var(--breeding-accent); font-family: Georgia, 'Times New Roman', serif; font-size: 48px; font-weight: 400; line-height: 1.1; }
+.breeder-news-thumb { display: block; width: 150px; height: 150px; overflow: hidden; border-radius: 4px; background: #eee9df; }
+.breeder-news-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .25s; }
+.breeder-news-card:hover .breeder-news-thumb img { transform: scale(1.025); }
+.breeder-news-copy { display: flex; min-width: 0; min-height: 150px; flex-direction: column; align-items: flex-start; }
+.breeder-news-copy h3 { margin: 0 0 10px; font-family: Georgia, 'Times New Roman', serif; font-size: 27px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.breeder-news-copy p { margin: 0; color: #666a62; font-size: 13px; line-height: 1.65; }
+.breeder-news-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; color: #805c25; font-size: 12px; font-weight: 700; }
+.breeder-news-detail { max-width: 800px; }
+.breeder-news-detail-back { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 22px; color: var(--breeding-accent); font-size: 12px; font-weight: 700; text-decoration: none; }
+.breeder-news-detail > time { color: var(--breeding-accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.breeder-news-detail h2 { margin: 12px 0 24px; color: var(--breeding-text); font-family: Georgia, 'Times New Roman', serif; font-size: 39px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.breeder-news-detail-cover { display: block; width: 100%; max-height: 480px; margin-bottom: 28px; border-radius: 4px; object-fit: cover; }
+.breeder-news-detail-content { padding: 27px 30px; border: 1px solid #ded8cc; border-radius: 4px; background: #fffefa; color: #4f574f; font-size: 15px; line-height: 1.75; }
+@media (max-width: 1100px) {
+  .breeder-news-card { grid-template-columns: 70px 120px minmax(0, 1fr); gap: 16px; }
+  .breeder-news-thumb { width: 120px; height: 140px; }
+}
+@media (max-width: 760px) {
+  .breeder-news-card { grid-template-columns: 90px minmax(0, 1fr); }
+  .breeder-news-card > time { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 10px; }
+  .breeder-news-card > time strong { font-size: 34px; }
+  .breeder-news-thumb { width: 90px; height: 100%; min-height: 150px; }
+  .breeder-news-copy h3 { font-size: 24px; }
+  .breeder-news-copy p { font-size: 13px; }
+  .breeder-news-detail h2 { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .breeder-news-card { grid-template-columns: 1fr; padding: 18px; }
+  .breeder-news-thumb { width: 100%; height: 210px; min-height: 0; }
+  .breeder-news-copy { min-height: 0; }
+  .breeder-news-detail-content { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breeder-news-card, .breeder-news-thumb img { transition: none; }
+}

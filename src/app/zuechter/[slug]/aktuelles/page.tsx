@@ -8,6 +8,7 @@ import BreederPageContent from '@/components/BreederPageContent'
 import { renderRichText } from '@/lib/richtext'
 import { getBreederBySlug, getBreederTabs } from '@/lib/breeder'
 import BreederContactSidebar from '@/components/BreederContactSidebar'
+import BreederNews2A from '@/components/BreederNews2A'
 import { generateBreederMetadata } from '@/lib/breeder-metadata'
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
@@ -73,6 +74,10 @@ export default async function AktuellesPage({
             showFullName={breeder.showFullName}
           />
         }>
+          {breeder.themeLayout === '2a' ? (
+            <BreederNews2A posts={posts} slug={params.slug} bgColor={breeder.themeBgColor} accentColor={breeder.themeAccentColor} />
+          ) : (
+            <>
           <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
             <h2 className="font-serif text-2xl font-bold text-stone-900">Aktuelles</h2>
             {years.length > 1 && (
@@ -115,6 +120,8 @@ export default async function AktuellesPage({
                 </article>
               ))}
             </div>
+          )}
+            </>
           )}
         </BreederPageContent>
       </main>

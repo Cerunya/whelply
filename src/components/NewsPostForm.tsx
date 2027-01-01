@@ -126,7 +126,7 @@ export default function NewsPostForm({ post }: { post?: Post }) {
 
           {isEdit && (
             <div>
-              <label className={labelClass}>Bild (optional)</label>
+              <label className={labelClass}>Artikel-Thumbnail (optional)</label>
               <NewsImageUploader newsPostId={post!.id} initialUrl={post!.imageUrl} initialMediaId={post!.mediaId} />
             </div>
           )}
