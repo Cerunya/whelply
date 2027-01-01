@@ -57,7 +57,7 @@ export default async function ZuechterZuchthundePage({ params }: { params: { slu
       <main className="min-h-screen relative">
         <BreederPageHeader breeder={breeder} slug={params.slug} tabs={tabs} active="zuchthunde" />
 
-        {isOwner && (
+        {isOwner && breeder.themeLayout !== '2a' && (
           <div className="max-w-5xl mx-auto px-4 mt-4">
             <div className="bg-honey-pale border border-honey/30 rounded-xl px-5 py-3 mb-4 flex items-center justify-between flex-wrap gap-3">
               <p className="text-sm text-stone-700">Deine Zuchthunde verwalten</p>
@@ -80,6 +80,14 @@ export default async function ZuechterZuchthundePage({ params }: { params: { slu
             fullName={breeder.fullName} showFullName={breeder.showFullName}
           />
         }>
+          {isOwner && breeder.themeLayout === '2a' && (
+            <div className="bg-honey-pale border border-honey/30 rounded-xl px-5 py-3 mb-8 flex items-center justify-between flex-wrap gap-3">
+              <p className="text-sm text-stone-700">Deine Zuchthunde verwalten</p>
+              <Link href="/dashboard" className="bg-forest text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-forest-light transition-colors">
+                Hunde verwalten
+              </Link>
+            </div>
+          )}
           {breeder.themeLayout === '2a' ? (
             <BreederDogs2A
               dogs={allDogs}
