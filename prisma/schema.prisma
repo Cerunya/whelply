@@ -334,6 +334,7 @@ model Dog {
   pedigreeNumber String?  @map("pedigree_number") // Ahnentafel-Nr.
   titles         String?  // Ausstellungstitel, freitext
   isStud         Boolean  @default(false) @map("is_stud")
+  isRetired      Boolean  @default(false) @map("is_retired")
   isForSale      Boolean  @default(false) @map("is_for_sale")
   description    String?  @db.Text
   // Elterntiere — direkte Verknüpfung für Stammbaumanzeige

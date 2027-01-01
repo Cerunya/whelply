@@ -12,6 +12,7 @@ const schema = z.object({
   pedigreeNumber: z.string().max(60).nullable().optional(),
   titles: z.string().max(200).nullable().optional(),
   isStud: z.boolean().default(false),
+  isRetired: z.boolean().default(false),
 })
 
 export async function POST(req: NextRequest) {
@@ -40,6 +41,7 @@ export async function POST(req: NextRequest) {
       pedigreeNumber: parsed.data.pedigreeNumber ?? null,
       titles: parsed.data.titles ?? null,
       isStud: parsed.data.isStud,
+      isRetired: parsed.data.isRetired,
     },
   })
 

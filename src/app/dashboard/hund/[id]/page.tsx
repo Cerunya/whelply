@@ -54,6 +54,7 @@ export default async function HundBearbeitenPage({
         pedigreeNumber: dog.pedigreeNumber,
         titles: dog.titles,
         isStud: dog.isStud,
+        isRetired: dog.isRetired,
         description: dog.description,
         imageUrl: dog.media[0]?.url ?? null,
         bgUrl: dog.media.find((m: any) => m.purpose === 'dog_bg')?.url ?? null,
