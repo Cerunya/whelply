@@ -1,1 +1,0 @@
-ALTER TABLE "dogs" ADD COLUMN "is_retired" BOOLEAN NOT NULL DEFAULT false;

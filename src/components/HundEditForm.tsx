@@ -23,7 +23,6 @@ type DogData = {
   pedigreeNumber: string | null
   titles: string | null
   isStud: boolean
-  isRetired: boolean
   description: string | null
   imageUrl: string | null
   bgUrl: string | null
@@ -133,7 +132,6 @@ export default function HundEditForm({ dog, breeds, allDogs = [] }: { dog: DogDa
     pedigreeNumber: dog.pedigreeNumber ?? '',
     titles: dog.titles ?? '',
     isStud: dog.isStud,
-    isRetired: dog.isRetired,
     description: dog.description ?? '',
     healthInfo: dog.healthInfo ?? '',
     parentSireId: dog.parentSireId ?? '',
@@ -172,7 +170,6 @@ export default function HundEditForm({ dog, breeds, allDogs = [] }: { dog: DogDa
         pedigreeNumber: form.pedigreeNumber || null,
         titles: form.titles || null,
         isStud: form.isStud,
-        isRetired: form.isRetired,
         description: form.description || null,
         healthInfo: form.healthInfo || null,
         parentSireId: form.parentSireId || null,
@@ -352,21 +349,6 @@ export default function HundEditForm({ dog, breeds, allDogs = [] }: { dog: DogDa
               </span>
               <br />
               Erscheint auf der öffentlichen Zuchthunde-Seite.
-            </span>
-          </label>
-
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              name="isRetired"
-              checked={form.isRetired}
-              onChange={handleChange}
-              className="mt-1 w-4 h-4 accent-forest"
-            />
-            <span className="text-sm text-stone-600">
-              <span className="font-medium text-stone-800">In Zuchtrente</span>
-              <br />
-              Das Profil bleibt erhalten. Der Hund erscheint in 2A nur noch in der Kategorie „Zuchtrente“.
             </span>
           </label>
 

@@ -25,7 +25,6 @@ export default function HundForm({ breeds }: { breeds: Breed[] }) {
     pedigreeNumber: '',
     titles: '',
     isStud: false,
-    isRetired: false,
   })
 
   useEffect(() => {
@@ -79,7 +78,6 @@ export default function HundForm({ breeds }: { breeds: Breed[] }) {
         pedigreeNumber: form.pedigreeNumber || null,
         titles: form.titles || null,
         isStud: form.sex === 'male' ? form.isStud : false,
-        isRetired: form.isRetired,
       }),
     })
 
@@ -264,21 +262,6 @@ export default function HundForm({ breeds }: { breeds: Breed[] }) {
               </span>
             </label>
           )}
-
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              name="isRetired"
-              checked={form.isRetired}
-              onChange={handleChange}
-              className="mt-1 w-4 h-4 accent-forest"
-            />
-            <span className="text-sm text-stone-600">
-              <span className="font-medium text-stone-800">In Zuchtrente</span>
-              <br />
-              Das Profil bleibt erhalten. Der Hund erscheint in 2A nur noch in der Kategorie „Zuchtrente“.
-            </span>
-          </label>
 
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
             <button
