@@ -1,0 +1,53 @@
+/* 2A: Zuchthunde als redaktionelle Bildzeilen. */
+.breeder-breeding-intro { margin-bottom: 30px; }
+.breeder-breeding-intro > span { display: block; margin-bottom: 8px; color: var(--breeding-accent); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.breeder-breeding-intro h2 { margin: 0 0 10px; color: var(--breeding-text); font-family: Georgia, 'Times New Roman', serif; font-size: 35px; font-weight: 600; line-height: 1.2; }
+.breeder-breeding-intro p { max-width: 70ch; margin: 0; color: var(--breeding-muted); font-size: 14px; line-height: 1.65; }
+.breeder-breeding-sections { display: grid; gap: 42px; }
+.breeder-breeding-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 17px; padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--breeding-muted) 25%, transparent); }
+.breeder-breeding-section-heading h3 { margin: 0; color: var(--breeding-text); font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 600; }
+.breeder-breeding-section-heading > span { color: var(--breeding-muted); font-size: 11px; }
+.breeder-breeding-list { display: grid; gap: 22px; padding: 0 4px; }
+.breeder-breeding-card { display: grid; grid-template-columns: minmax(230px, 35%) minmax(0, 1fr); height: 310px; min-width: 0; overflow: hidden; border: 1px solid #e3ded3; border-radius: 4px; background: #fffefa; color: #26352e; cursor: pointer; text-decoration: none; transition: border-color .18s, box-shadow .18s; }
+.breeder-breeding-card:hover { border-color: #a57428; box-shadow: 0 5px 18px #26352e12; }
+.breeder-breeding-card:focus-visible { outline: 3px solid #a57428; outline-offset: 3px; }
+.breeder-breeding-image { display: block; width: 100%; height: 100%; min-width: 0; min-height: 308px; overflow: hidden; background: #eee9df; }
+.breeder-breeding-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .3s; }
+.breeder-breeding-card:hover .breeder-breeding-image img { transform: scale(1.025); }
+.breeder-breeding-copy { display: flex; min-width: 0; padding: 25px 29px; flex-direction: column; align-items: flex-start; }
+.breeder-breeding-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.breeder-breeding-top strong { display: inline-flex; padding: 6px 11px; border-radius: 999px; background: #eee9df; color: #665f53; font-size: 10px; line-height: 1.2; }
+.breeder-breeding-top > span { color: #6f716b; font-size: 11px; }
+.breeder-breeding-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; margin-top: 13px; }
+.breeder-breeding-name { color: #26352e; font-family: Georgia, 'Times New Roman', serif; font-size: 31px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; transition: color .18s; }
+.breeder-breeding-card:hover .breeder-breeding-name { color: #805c25; }
+.breeder-breeding-sex { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.35; }
+.breeder-breeding-sex.male { background: #e7f0f7; color: #315e7a; }
+.breeder-breeding-sex.female { background: #f7e8ef; color: #8a4762; }
+.breeder-breeding-sex > span { font-size: 15px; font-weight: 700; }
+.breeder-breeding-details, .breeder-breeding-birth { display: block; margin-top: 7px; color: #666a62; font-size: 12px; line-height: 1.55; }
+.breeder-breeding-birth { margin-top: 3px; font-size: 11px; }
+.breeder-breeding-description { display: -webkit-box; margin-top: 11px; overflow: hidden; color: #666a62; font-size: 13px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.breeder-breeding-bottom { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; color: #264c3b; font-size: 12px; font-weight: 700; transition: color .18s; }
+.breeder-breeding-card:hover .breeder-breeding-bottom { color: #805c25; }
+.breeder-breeding-empty { padding: 48px 24px; border: 1px solid #e3ded3; border-radius: 4px; background: #fffefa; color: #666a62; text-align: center; }
+.breeder-breeding-empty p { margin: 0; font-size: 14px; }
+@media (min-width: 1800px) {
+  .breeder-breeding-card { grid-template-columns: minmax(280px, 36%) minmax(0, 1fr); height: 325px; }
+  .breeder-breeding-image { min-height: 323px; }
+  .breeder-breeding-copy { padding: 29px 34px; }
+}
+@media (max-width: 1279px) {
+  .breeder-breeding-card { grid-template-columns: 39% minmax(0, 1fr); }
+  .breeder-breeding-copy { padding: 23px; }
+  .breeder-breeding-name { font-size: 28px; }
+}
+@media (max-width: 639px) {
+  .breeder-breeding-intro h2 { font-size: 29px; }
+  .breeder-breeding-intro p { font-size: 13px; }
+  .breeder-breeding-section-heading h3 { font-size: 22px; }
+  .breeder-breeding-card { grid-template-columns: 1fr; height: 540px; }
+  .breeder-breeding-image { height: 235px; min-height: 235px; }
+  .breeder-breeding-copy { height: 305px; padding: 22px; }
+  .breeder-breeding-description { font-size: 12px; -webkit-line-clamp: 2; }
+}
